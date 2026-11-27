@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const API = (process.env.NEXT_PUBLIC_MEDIAVAULT_API_URL || "https://mediavault-mpp4.onrender.com").replace(/\/$/, "");
-type Media = { id:number; filename:string; media_type:string; url:string; size_bytes?:number; tags?:{tag:string;album:string;score:number}[] };
+type Media = { id:number; filename:string; stored_filename?:string; media_type:string; url?:string; size_bytes?:number; tags?:{tag:string;album:string;score:number}[] };
 type Album = { name:string; slug:string; count:number; items:Media[] };
 type DuplicateGroup = { kind:string; distance:number; items:Media[] };
 
@@ -13,7 +13,15 @@ export default function OrganizePage() {
   const [tab,setTab]=useState<"albums"|"duplicates">("albums");
   const [busy,setBusy]=useState(false);
   const [status,setStatus]=useState("");
-  const mediaUrl=(item:Media)=>item.url?.startsWith("http")?item.url:`${API}${item.url||""}`;
+
+  // The /duplicates endpoint currently returns stored_filename but not url.
+  // Build the same public upload URL used by the /media endpoint.
+  const mediaUrl=(item:Media)=>{
+    if(item.url?.startsWith("http")) return item.url;
+    if(item.url) return `${API}${item.url.startsWith("/")?"":"/"}${item.url}`;
+    if(item.stored_filename) return `${API}/uploads/${encodeURIComponent(item.stored_filename)}`;
+    return "";
+  };
 
   async function loadAlbums() {
     const r=await fetch(`${API}/albums`,{cache:"no-store"});
