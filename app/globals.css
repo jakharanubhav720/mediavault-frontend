@@ -179,7 +179,10 @@ html {
   color: #aebfe0;
   font-size: 13px;
 }
-.library-tab-copy small::first-letter { color: #fff; }
+.library-tab-copy small::first-letter {
+  color: #7657d8 !important;
+  -webkit-text-fill-color: #7657d8 !important;
+}
 .library-heading {
   display: flex;
   justify-content: space-between;
