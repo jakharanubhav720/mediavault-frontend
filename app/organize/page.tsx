@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useState } from "react";
 
 const API = (process.env.NEXT_PUBLIC_MEDIAVAULT_API_URL || "https://mediavault-mpp4.onrender.com").replace(/\/$/, "");
@@ -85,7 +87,7 @@ export default function OrganizePage() {
   }
 
   return <main className="shell mv-organize">
-    <header className="topbar"><a className="brand" href="/"><div className="brand-title">◈ Media<span>Vault</span></div><div className="brand-caption">SMART ORGANIZATION</div></a><nav><a className="nav-button" href="/">Home</a><a className="nav-button active" href="/organize">Organize</a></nav><button type="button" className="theme-toggle" onClick={cycleTheme} aria-label="Change appearance" title={themeMode+" theme"}><span aria-hidden="true">{themeMode==="system"?"◐":themeMode==="light"?"☀":"☾"}</span><span className="theme-toggle-label">{themeMode==="system"?"Auto":themeMode==="light"?"Light":"Dark"}</span></button></header>
+    <header className="topbar"><Link className="brand" href="/" prefetch><div className="brand-title">◈ Media<span>Vault</span></div><div className="brand-caption">SMART ORGANIZATION</div></Link><nav><Link className="nav-button" href="/" prefetch>Home</Link><Link className="nav-button active" href="/organize" prefetch>Organize</Link></nav><button type="button" className="theme-toggle" onClick={cycleTheme} aria-label="Change appearance" title={themeMode+" theme"}><span aria-hidden="true">{themeMode==="system"?"◐":themeMode==="light"?"☀":"☾"}</span><span className="theme-toggle-label">{themeMode==="system"?"Auto":themeMode==="light"?"Light":"Dark"}</span></button></header>
     <div className="rule"/>
     <section className="page-hero"><div className="eyebrow">AI-POWERED ORGANIZATION</div><h1>Your memories,<br/><span>beautifully sorted.</span></h1><p>MediaVault uses local SigLIP 2 tags and image fingerprints to organize your library. Review duplicate groups before removing anything.</p></section>
     {status&&<div className="notice">{status}</div>}
