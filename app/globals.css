@@ -885,3 +885,19 @@ html[data-theme="light"] .mv-album-card strong,html[data-theme="light"] .mv-org-
 html[data-theme="light"] .mv-album-card small,html[data-theme="light"] .mv-org-heading p,html[data-theme="light"] .mv-duplicate-group>header p{color:#777183}
 html[data-theme="light"] .editor-close{color:#514b60;background:#fff;border-color:rgba(43,35,67,.15)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Smooth client-side page transitions between Home and Organize */
+@keyframes mv-page-enter {
+  from { opacity: 0; transform: translateY(12px) scale(.995); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.shell {
+  animation: mv-page-enter .42s cubic-bezier(.2,.75,.25,1) both;
+}
+.topbar, .rule {
+  animation: mv-page-enter .34s cubic-bezier(.2,.75,.25,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell, .topbar, .rule { animation: none !important; }
+}
