@@ -16,7 +16,7 @@ export default function Home() {
   const [status, setStatus] = useState("");
   const [apiOk, setApiOk] = useState<boolean | null>(null);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState("Image");
   const [aiQuery, setAiQuery] = useState("");
   const [aiResults, setAiResults] = useState<Media[]>([]);
   const [visualFile, setVisualFile] = useState<File | null>(null);
