@@ -12,6 +12,27 @@ type Page = typeof pages[number];
 
 export default function Home() {
   const [page, setPage] = useState<Page>("Home");
+  const [themeMode, setThemeMode] = useState<"system" | "light" | "dark">("system");
+  useEffect(() => {
+    const saved = window.localStorage.getItem("mediavault-theme");
+    if (saved === "light" || saved === "dark" || saved === "system") setThemeMode(saved);
+  }, []);
+  useEffect(() => {
+    const root = document.documentElement;
+    const applyTheme = () => {
+      const resolved = themeMode === "system" ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : themeMode;
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    };
+    applyTheme();
+    window.localStorage.setItem("mediavault-theme", themeMode);
+    const media = window.matchMedia("(prefers-color-scheme: light)");
+    media.addEventListener("change", applyTheme);
+    return () => media.removeEventListener("change", applyTheme);
+  }, [themeMode]);
+  const cycleTheme = () => setThemeMode(mode => mode === "system" ? "light" : mode === "light" ? "dark" : "system");
+  const themeLabel = themeMode === "system" ? "System theme" : themeMode === "light" ? "Light theme" : "Dark theme";
+  const themeIcon = themeMode === "system" ? "◐" : themeMode === "light" ? "☀" : "☾";
   const [items, setItems] = useState<Media[]>([]);
   const [status, setStatus] = useState("");
   const [apiOk, setApiOk] = useState<boolean | null>(null);
@@ -365,7 +386,7 @@ export default function Home() {
 
   return <main className="shell">
     <header className="topbar"><div className="brand"><div className="brand-title">◈ Media<span>Vault</span></div><div className="brand-caption">MULTIMEDIA DATABASE SYSTEM</div></div>
-      <nav aria-label="Main navigation">{pages.map((p) => <button key={p} onClick={() => { setPage(p); setStatus(""); }} className={`nav-button ${page === p ? "active" : ""}`}>{p}</button>)}<a className="nav-button organize-nav" href="/organize">✨ Organize</a></nav>
+      <nav aria-label="Main navigation">{pages.map((p) => <button key={p} onClick={() => { setPage(p); setStatus(""); }} className={`nav-button ${page === p ? "active" : ""}`}>{p}</button>)}<a className="nav-button organize-nav" href="/organize">✨ Organize</a></nav><button type="button" className="theme-toggle" onClick={cycleTheme} aria-label={`Change appearance. Current setting: ${themeLabel}`} title={themeLabel}><span aria-hidden="true">{themeIcon}</span><span className="theme-toggle-label">{themeMode === "system" ? "Auto" : themeMode === "light" ? "Light" : "Dark"}</span></button>
     </header>
     <div className="rule" />
     {apiOk === false && <div className="notice error">Backend connection issue: {status || "Render API is not responding."}</div>}
