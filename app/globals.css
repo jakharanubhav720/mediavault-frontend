@@ -826,3 +826,62 @@ body {
   .home-hero .hero-art-card::after { animation: none !important; }
   .metric,.feature-card { transition: none !important; }
 }
+
+/* MediaVault adaptive light/dark design system */
+:root{color-scheme:dark;--mv-bg:#09090d;--mv-surface:rgba(255,255,255,.055);--mv-line:rgba(255,255,255,.14);--mv-ink:#f7f6fb;--mv-muted:#aaa7b5;--mv-accent:#aa94ff;--mv-shadow:0 22px 65px rgba(0,0,0,.16)}
+body{color:var(--mv-ink);background:radial-gradient(ellipse at 8% 0%,rgba(142,120,255,.11),transparent 34%),radial-gradient(ellipse at 95% 22%,rgba(110,165,255,.07),transparent 30%),var(--mv-bg);transition:background-color .25s ease,color .25s ease}
+.shell{width:min(100% - 48px,1580px);padding:24px 0 52px}
+.theme-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 14px;border:1px solid var(--mv-line);border-radius:999px;color:var(--mv-ink);background:var(--mv-surface);font:600 12px Inter,Arial,sans-serif;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.theme-toggle:hover{transform:translateY(-2px);border-color:var(--mv-accent)}
+.theme-toggle span:first-child{font-size:17px}
+.nav-button{border-radius:999px}
+.panel,.feature-card,.metric,.media-card,.hero-art-card,.hero-copy,.page-hero{box-shadow:var(--mv-shadow),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(18px)}
+.button,.nav-button,.library-tab,.media-card,.feature-card,.metric,.visual-dropzone,.premium-dropzone{transition:transform .24s cubic-bezier(.2,.7,.2,1),border-color .24s,background .24s,box-shadow .24s}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--mv-accent);outline-offset:3px}
+@media(max-width:1100px){.topbar{flex-wrap:wrap}.topbar nav{order:3;flex:1 0 100%;max-width:none}.theme-toggle{margin-left:auto}}
+@media(max-width:560px){.shell{width:calc(100% - 30px);padding-top:15px}.theme-toggle{min-height:40px;padding:0 11px}.theme-toggle-label{display:none}}
+html[data-theme="light"]{color-scheme:light;--mv-bg:#f5f5f8;--mv-surface:rgba(255,255,255,.8);--mv-line:rgba(34,31,48,.12);--mv-ink:#201d2a;--mv-muted:#777383;--mv-accent:#7657d8;--mv-shadow:0 18px 48px rgba(39,31,68,.08)}
+html[data-theme="light"] body{background:radial-gradient(ellipse at 8% 0%,rgba(145,116,255,.12),transparent 34%),radial-gradient(ellipse at 95% 22%,rgba(103,166,255,.1),transparent 30%),#f5f5f8;color:#201d2a}
+html[data-theme="light"] .brand-title span{background:linear-gradient(110deg,#6545c5,#4285cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .brand-caption,html[data-theme="light"] .section-sub,html[data-theme="light"] .muted,html[data-theme="light"] .footer,html[data-theme="light"] .metric-label,html[data-theme="light"] .metric-note,html[data-theme="light"] .card-body p,html[data-theme="light"] .card-body details{color:#777383}
+html[data-theme="light"] .nav-button{color:#575363;border-color:rgba(34,31,48,.13);background:rgba(255,255,255,.7)}
+html[data-theme="light"] .nav-button.active,html[data-theme="light"] .button.primary{color:#fff;background:linear-gradient(110deg,#7657d8,#5d82db)}
+html[data-theme="light"] .topbar nav .organize-nav{color:#6044b5;background:#eee9ff;border-color:#d9cffb}
+html[data-theme="light"] .hero-copy,html[data-theme="light"] .page-hero,html[data-theme="light"] .hero-art-card{color:#211d2b;border-color:rgba(88,67,150,.13);background:radial-gradient(ellipse at 80% 25%,rgba(178,160,255,.25),transparent 48%),linear-gradient(130deg,#fff,#f0eef9 85%)}
+html[data-theme="light"] .hero-copy h1,html[data-theme="light"] .page-hero h1,html[data-theme="light"] .hero-art-card h2{color:#211d2b}
+html[data-theme="light"] .hero-copy h1 span,html[data-theme="light"] .page-hero h1 span,html[data-theme="light"] .eyebrow{color:#7657d8}
+html[data-theme="light"] .hero-copy p,html[data-theme="light"] .page-hero p{color:#686475}
+html[data-theme="light"] .panel,html[data-theme="light"] .feature-card,html[data-theme="light"] .metric,html[data-theme="light"] .media-card,html[data-theme="light"] .mv-duplicate-group,html[data-theme="light"] .video-trim-panel{color:#282433;border-color:rgba(43,35,67,.11);background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(249,248,253,.94));box-shadow:0 16px 42px rgba(39,31,68,.07)}
+html[data-theme="light"] .section-title,html[data-theme="light"] .feature-name,html[data-theme="light"] .card-body strong,html[data-theme="light"] .about h2,html[data-theme="light"] .editor-group h3{color:#282433}
+html[data-theme="light"] .feature-card p,html[data-theme="light"] .about p,html[data-theme="light"] .about li{color:#716d7c}
+html[data-theme="light"] .button.secondary,html[data-theme="light"] .theme-toggle{color:#514b60;border-color:rgba(43,35,67,.14);background:rgba(255,255,255,.85)}
+html[data-theme="light"] .shell input:not([type=file]),html[data-theme="light"] .shell select,html[data-theme="light"] .video-time-inputs input{color:#292535;background:#fff;border-color:rgba(43,35,67,.16)}
+html[data-theme="light"] .shell input::placeholder{color:#9994a4}
+html[data-theme="light"] .library-tab{color:#302a40;border-color:rgba(87,66,145,.15);background:linear-gradient(135deg,#fff,#f0edfa)}
+html[data-theme="light"] .library-tab:nth-child(2){background:linear-gradient(135deg,#fff,#f2effb);border-color:rgba(120,91,190,.18)}
+html[data-theme="light"] .library-tab-copy strong{color:#302a40}
+html[data-theme="light"] .library-tab-copy small{color:#777183}
+html[data-theme="light"] .library-tab.active,html[data-theme="light"] .library-tab:nth-child(2).active{border-color:#9278df;background:linear-gradient(135deg,#f1edff,#fff);box-shadow:0 0 0 3px rgba(118,87,216,.09)}
+html[data-theme="light"] .empty{color:#777383;border-color:rgba(43,35,67,.13);background:rgba(255,255,255,.7)}
+html[data-theme="light"] .premium-dropzone,html[data-theme="light"] .visual-dropzone{color:#514b60;border-color:rgba(118,87,216,.38);background:linear-gradient(145deg,#fff,#f5f2ff)}
+html[data-theme="light"] .premium-dropzone strong,html[data-theme="light"] .visual-dropzone strong{color:#302a40}
+html[data-theme="light"] .premium-dropzone>span:not(.upload-icon),html[data-theme="light"] .premium-dropzone small,html[data-theme="light"] .visual-dropzone small{color:#777183}
+html[data-theme="light"] .upload-browse{color:#7657d8}
+html[data-theme="light"] .visual-drop-icon,html[data-theme="light"] .feature-icon,html[data-theme="light"] .metric-icon{color:#7657d8;background:#eee9ff;border-color:#ddd3ff}
+html[data-theme="light"] .mv-tag{color:#644ab2;background:#f0ebff;border-color:#ded4ff}
+html[data-theme="light"] .editor-header h2,html[data-theme="light"] .editor-header p,html[data-theme="light"] .editor-kicker,html[data-theme="light"] .editor-slider,html[data-theme="light"] .video-trim-panel h3{color:#302a40}
+html[data-theme="light"] .editor-backdrop{background:rgba(31,27,43,.48)}
+html[data-theme="light"] .photo-editor{color:#302a40;background:#faf9fd;border-color:rgba(43,35,67,.14)}
+html[data-theme="light"] .editor-preview-wrap,html[data-theme="light"] .video-editor-preview{background:#ebe9f1;border-color:rgba(43,35,67,.14)}
+html[data-theme="light"] .editor-tool,html[data-theme="light"] .editor-chip{color:#514b60;background:#fff;border-color:rgba(43,35,67,.14)}
+html[data-theme="light"] .editor-tool span,html[data-theme="light"] .editor-slider output,html[data-theme="light"] .video-duration-note{color:#777183}
+html[data-theme="light"] .divider,html[data-theme="light"] .rule{border-color:rgba(43,35,67,.12);background:rgba(43,35,67,.12)}
+html[data-theme="light"] .notice{color:#3d3970;background:#efedff;border-color:#d8d0ff}
+html[data-theme="light"] .notice.error{color:#8a3344;background:#fff0f2;border-color:#f2c6cf}
+html[data-theme="light"] .mv-org-tabs button{color:#514b60;background:#fff;border-color:rgba(43,35,67,.14)}
+html[data-theme="light"] .mv-org-tabs button.selected{color:#6249b1;background:#f0ebff;border-color:#d7cbff}
+html[data-theme="light"] .mv-album-card{background:#fff;border-color:rgba(43,35,67,.13)}
+html[data-theme="light"] .mv-album-card strong,html[data-theme="light"] .mv-org-heading h2{color:#302a40}
+html[data-theme="light"] .mv-album-card small,html[data-theme="light"] .mv-org-heading p,html[data-theme="light"] .mv-duplicate-group>header p{color:#777183}
+html[data-theme="light"] .editor-close{color:#514b60;background:#fff;border-color:rgba(43,35,67,.15)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
