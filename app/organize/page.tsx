@@ -13,6 +13,26 @@ export default function OrganizePage() {
   const [tab,setTab]=useState<"albums"|"duplicates">("albums");
   const [busy,setBusy]=useState(false);
   const [status,setStatus]=useState("");
+  const [themeMode,setThemeMode]=useState<"system"|"light"|"dark">("system");
+  useEffect(()=>{
+    const saved=window.localStorage.getItem("mediavault-theme");
+    const mode=saved==="light"||saved==="dark"||saved==="system"?saved:"system";
+    setThemeMode(mode);
+    const apply=()=>{
+      const resolved=mode==="system"?(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):mode;
+      document.documentElement.dataset.theme=resolved;
+      document.documentElement.style.colorScheme=resolved;
+    };
+    apply();
+  },[]);
+  const cycleTheme=()=>{
+    const next=themeMode==="system"?"light":themeMode==="light"?"dark":"system";
+    setThemeMode(next);
+    window.localStorage.setItem("mediavault-theme",next);
+    const resolved=next==="system"?(window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):next;
+    document.documentElement.dataset.theme=resolved;
+    document.documentElement.style.colorScheme=resolved;
+  };
 
   // The /duplicates endpoint currently returns stored_filename but not url.
   // Build the same public upload URL used by the /media endpoint.
@@ -65,7 +85,7 @@ export default function OrganizePage() {
   }
 
   return <main className="shell mv-organize">
-    <header className="topbar"><a className="brand" href="/"><div className="brand-title">◈ Media<span>Vault</span></div><div className="brand-caption">SMART ORGANIZATION</div></a><nav><a className="nav-button" href="/">Home</a><a className="nav-button active" href="/organize">Organize</a></nav></header>
+    <header className="topbar"><a className="brand" href="/"><div className="brand-title">◈ Media<span>Vault</span></div><div className="brand-caption">SMART ORGANIZATION</div></a><nav><a className="nav-button" href="/">Home</a><a className="nav-button active" href="/organize">Organize</a></nav><button type="button" className="theme-toggle" onClick={cycleTheme} aria-label="Change appearance" title={themeMode+" theme"}><span aria-hidden="true">{themeMode==="system"?"◐":themeMode==="light"?"☀":"☾"}</span><span className="theme-toggle-label">{themeMode==="system"?"Auto":themeMode==="light"?"Light":"Dark"}</span></button></header>
     <div className="rule"/>
     <section className="page-hero"><div className="eyebrow">AI-POWERED ORGANIZATION</div><h1>Your memories,<br/><span>beautifully sorted.</span></h1><p>MediaVault uses local SigLIP 2 tags and image fingerprints to organize your library. Review duplicate groups before removing anything.</p></section>
     {status&&<div className="notice">{status}</div>}
