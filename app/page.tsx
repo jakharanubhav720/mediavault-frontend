@@ -352,7 +352,7 @@ export default function Home() {
       {item.media_type === "Image" ? <img className="preview" src={mediaUrl(item)} alt={item.filename} /> : <video className="preview" src={mediaUrl(item)} controls />}
       <div className="card-body"><strong>{item.filename}</strong><p>{item.media_type} · {((item.size_bytes || 0) / 1024).toFixed(1)} KB</p>
       {item.description && item.description !== item.filename && <details><summary>AI description</summary><p>{item.description}</p></details>}
-      {Array.isArray((item as any).tags) && (item as any).tags.length > 0 && <div className="mv-tag-list">{(item as any).tags.map((tag: any) => <span className="mv-tag" key={tag.tag}>{tag.tag}</span>)}</div>}
+      {Array.isArray((item as any).tags) && (item as any).tags.length > 0 && <div className="mv-tag-list">{(item as any).tags.map((tag: any, index: number) => <span className="mv-tag" key={`${tag.tag}-${index}`}>{tag.tag}</span>)}</div>}
 
       {item.media_type === "Image" && <button className="button secondary small" onClick={() => openEditor(item)}>✦ Edit photo</button>}
       {item.media_type === "Video" && <button className="button secondary small" onClick={() => void openVideoEditor(item)}>✦ Edit video</button>}
