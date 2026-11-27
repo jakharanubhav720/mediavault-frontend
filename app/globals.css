@@ -932,3 +932,17 @@ html[data-theme="light"] .library-tab-copy small {
 html[data-theme="light"] .library-tab::before {
   pointer-events: none;
 }
+
+
+/* Make media counts and both library icons consistently purple in light mode */
+html[data-theme="light"] .library-tab .library-tab-icon,
+html[data-theme="light"] .library-tab:nth-child(2) .library-tab-icon {
+  color: #7657d8 !important;
+  -webkit-text-fill-color: #7657d8 !important;
+  background: #eee9ff !important;
+  border-color: #d9ceff !important;
+}
+html[data-theme="light"] .library-tab .library-tab-count {
+  color: #7657d8 !important;
+  font-weight: 800 !important;
+}
