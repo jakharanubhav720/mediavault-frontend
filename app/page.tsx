@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Layers3, Images, Clapperboard, LayoutGrid, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight, Info, Bell, ChevronDown, Code2, PanelsTopLeft } from "lucide-react";
+import { Layers3, Images, Clapperboard, LayoutGrid, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight, Info, Bell, ChevronDown, Code2, PanelsTopLeft, Sparkles, ImagePlus, CloudUpload, RefreshCw } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Media = {
@@ -561,7 +561,55 @@ export default function Home() {
 
     {page === "Upload Media" && <><Hero eyebrow="UPLOAD CENTER" title={<>Add Your <span>Media.</span></>} text="Upload images and videos to your MediaVault library. Supported formats: PNG, JPG, JPEG, WEBP, GIF, MP4, MOV, WEBM and AVI."/><div className="panel upload-panel"><label className={`upload-box premium-dropzone ${dragActive ? "drag-active" : ""} ${busy ? "is-busy" : ""}`} onDragOver={(e) => { e.preventDefault(); if (!busy) setDragActive(true); }} onDragLeave={(e) => { e.preventDefault(); setDragActive(false); }} onDrop={(e) => { e.preventDefault(); setDragActive(false); if (!busy && e.dataTransfer.files.length) void uploadFiles(e.dataTransfer.files); }}><span className="upload-icon premium-upload-icon">↥</span><strong>{busy ? "Uploading your media…" : dragActive ? "Drop your files here" : "Drag & drop your media"}</strong><span>or <span className="upload-browse">browse files</span> from your device</span><small>JPG · PNG · WEBP · GIF · MP4 · MOV · WEBM · up to 50 MB each</small><input type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/quicktime,video/webm,video/x-msvideo" onChange={(e) => { if (e.target.files?.length) void uploadFiles(e.target.files); e.target.value = ""; }} disabled={busy}/></label>{status && <p className="status-text">{status}</p>}</div></>}
 
-    {page === "AI Search" && <><Hero eyebrow="AI-POWERED DISCOVERY" title={<>Search by <span>Meaning.</span></>} text="Find images by natural-language descriptions and compare photos using SigLIP 2 embeddings. Similarity scores rank results; they are not probabilities."/><div className="panel ai-search-panel"><h2>🔎 Search media by description</h2><p className="muted">Search indexed photos and video scene descriptions using natural-language text.</p><div className="search-row"><input value={aiQuery} onChange={(e) => setAiQuery(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") void runAiSearch(); }} placeholder="Describe the media you want to find…"/><button className="button primary" disabled={busy} onClick={() => void runAiSearch()}>Search media</button></div><hr className="divider"/><h2>🖼️ Find visually similar photos</h2><p className="muted">Upload a reference photo. MediaVault compares it with saved photos using SigLIP 2 image embeddings. Results are ranked by cosine similarity; this score is not a probability, confidence, or percentage of visual identity.</p><label className="visual-dropzone"><span className="visual-drop-icon">▧</span><strong>{visualFile ? visualFile.name : "Choose a reference photo"}</strong><small>JPG, PNG, WEBP or GIF</small><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={(e) => setVisualFile(e.target.files?.[0] || null)}/></label><button className="button primary" disabled={busy} onClick={() => void runVisualSearch()}>{busy ? "Searching…" : "Find Similar Photos"}</button> <button className="button secondary" disabled={busy} onClick={() => void runReindex()}>Re-index saved media</button>{status && status.includes("ranked by visual similarity") && <div className="visual-search-feedback" role="status"><Images size={17}/><span>{status}</span></div>}</div>{aiResults.length > 0 && <section className="ai-search-results"><h2 className="section-title">Search Results</h2><div className="library-switcher search-result-switcher" role="tablist" aria-label="Search result type"><button type="button" role="tab" aria-selected={searchResultType === "Image"} className={`library-tab ${searchResultType === "Image" ? "active" : ""}`} onClick={() => setSearchResultType("Image")}><span className="library-tab-icon">▧</span><span className="library-tab-copy"><strong>Photos</strong><small>{photoSearchResults.length} result(s)</small></span></button><button type="button" role="tab" aria-selected={searchResultType === "Video"} className={`library-tab ${searchResultType === "Video" ? "active" : ""}`} onClick={() => setSearchResultType("Video")}><span className="library-tab-icon">▷</span><span className="library-tab-copy"><strong>Videos</strong><small>{videoSearchResults.length} result(s)</small></span></button></div><section className="search-result-section"><div className="library-heading"><div><h2>{searchResultType === "Image" ? "🖼️ Photo Results" : "🎬 Video Results"}</h2><p className="section-sub">{searchResultType === "Image" ? photoSearchResults.length : videoSearchResults.length} matching {searchResultType === "Image" ? "photo(s)" : "video(s)"}</p></div><span className="library-count">{searchResultType === "Image" ? "PHOTOS" : "VIDEOS"}</span></div>{searchResultType === "Image" ? (photoSearchResults.length ? cards(photoSearchResults) : <div className="empty">No matching photos found.</div>) : (videoSearchResults.length ? cards(videoSearchResults) : <div className="empty">No matching videos found.</div>)}</section></section>}</>}
+    {page === "AI Search" && <>
+      <section className="ai-hero">
+        <div className="ai-hero-glow ai-hero-glow-one"/>
+        <div className="ai-hero-glow ai-hero-glow-two"/>
+        <div className="ai-hero-copy">
+          <span className="ai-eyebrow"><Sparkles size={14}/> AI-POWERED DISCOVERY</span>
+          <h1>Search Your Media <span>with AI.</span></h1>
+          <p>Find images with natural-language descriptions or discover visually similar photos using SigLIP 2 embeddings.</p>
+          <div className="ai-hero-note"><span className="ai-note-dot"/> Smart discovery across your personal media library</div>
+        </div>
+        <div className="ai-hero-art" aria-hidden="true">
+          <div className="ai-orbit ai-orbit-one"/><div className="ai-orbit ai-orbit-two"/>
+          <div className="ai-art-icon"><Sparkles size={52}/></div>
+          <span className="ai-float-chip ai-chip-one"><Search size={15}/> Semantic search</span>
+          <span className="ai-float-chip ai-chip-two"><Images size={15}/> Visual matching</span>
+        </div>
+      </section>
+
+      <section className="ai-search-card ai-text-search">
+        <div className="ai-card-heading">
+          <span className="ai-card-icon"><Search size={25}/></span>
+          <div><h2>Search media by description</h2><p>Search indexed photos and video scene descriptions using natural-language text.</p></div>
+        </div>
+        <div className="ai-query-row">
+          <div className="ai-query-field"><Search size={20}/><input aria-label="Describe the media you want to find" value={aiQuery} onChange={(e) => setAiQuery(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") void runAiSearch(); }} placeholder="Describe the media you want to find…"/></div>
+          <button className="button primary ai-action-button" disabled={busy} onClick={() => void runAiSearch()}><Sparkles size={17}/>{busy ? "Searching…" : "Search Media"}</button>
+        </div>
+      </section>
+
+      <section className="ai-search-card ai-visual-search">
+        <div className="ai-card-heading">
+          <span className="ai-card-icon"><ImagePlus size={25}/></span>
+          <div><h2>Find visually similar photos</h2><p>Upload a reference photo and discover visually related images in your MediaVault.</p></div>
+        </div>
+        <label className="ai-upload-zone">
+          <span className="ai-upload-icon"><CloudUpload size={30}/></span>
+          <strong>{visualFile ? visualFile.name : "Upload a reference photo"}</strong>
+          <span>{visualFile ? "Ready to compare with your saved photos" : "Choose a file from your device"}</span>
+          <small>JPG · PNG · WEBP · GIF</small>
+          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={(e) => setVisualFile(e.target.files?.[0] || null)}/>
+        </label>
+        <div className="ai-visual-actions">
+          <button className="button primary ai-action-button" disabled={busy || !visualFile} onClick={() => void runVisualSearch()}><Images size={17}/>{busy ? "Searching…" : "Find Similar Photos"}</button>
+          <button className="button secondary ai-action-button" disabled={busy} onClick={() => void runReindex()}><RefreshCw size={16}/>Re-index Saved Media</button>
+        </div>
+        <p className="ai-method-note">Results are ranked by cosine similarity. Similarity scores are ranking signals, not probabilities, confidence values, or percentages of visual identity.</p>
+        {status && status.includes("ranked by visual similarity") && <div className="visual-search-feedback" role="status"><Images size={17}/><span>{status}</span></div>}
+      </section>
+      {aiResults.length > 0 && <section className="ai-search-results"><h2 className="section-title">Search Results</h2><div className="library-switcher search-result-switcher" role="tablist" aria-label="Search result type"><button type="button" role="tab" aria-selected={searchResultType === "Image"} className={`library-tab ${searchResultType === "Image" ? "active" : ""}`} onClick={() => setSearchResultType("Image")}><span className="library-tab-icon">▧</span><span className="library-tab-copy"><strong>Photos</strong><small>{photoSearchResults.length} result(s)</small></span></button><button type="button" role="tab" aria-selected={searchResultType === "Video"} className={`library-tab ${searchResultType === "Video" ? "active" : ""}`} onClick={() => setSearchResultType("Video")}><span className="library-tab-icon">▷</span><span className="library-tab-copy"><strong>Videos</strong><small>{videoSearchResults.length} result(s)</small></span></button></div><section className="search-result-section"><div className="library-heading"><div><h2>{searchResultType === "Image" ? "🖼️ Photo Results" : "🎬 Video Results"}</h2><p className="section-sub">{searchResultType === "Image" ? photoSearchResults.length : videoSearchResults.length} matching {searchResultType === "Image" ? "photo(s)" : "video(s)"}</p></div><span className="library-count">{searchResultType === "Image" ? "PHOTOS" : "VIDEOS"}</span></div>{searchResultType === "Image" ? (photoSearchResults.length ? cards(photoSearchResults) : <div className="empty">No matching photos found.</div>) : (videoSearchResults.length ? cards(videoSearchResults) : <div className="empty">No matching videos found.</div>)}</section></section>}</>}
 
     {page === "About" && <><Hero eyebrow="ABOUT THE PROJECT" title={<>Multimedia Database<br/><span>Management System</span></>} text="A multimedia management platform combining database storage with AI-assisted discovery."/><div className="panel about"><h2>Project Overview</h2><p>MediaVault stores uploaded images and videos, records their metadata in SQLite, and exposes a FastAPI backend. Optional AI features generate image descriptions and embeddings for natural-language and reference-image search.</p><h2>Main Features</h2><ul><li>Persistent SQLite metadata storage</li><li>Upload, preview, browse and delete media</li><li>Search and filter by filename, description and media type</li><li>AI-generated image descriptions</li><li>Semantic search using natural-language queries</li><li>Reference-image visual similarity search</li></ul><h2>Technology Stack</h2><p>Next.js frontend · FastAPI backend · SQLite database · file storage · local image-similarity matching with optional Gemini text search</p></div></>}
       </div>
