@@ -2375,3 +2375,27 @@ html[data-theme="light"] .premium-upload-icon {
     transform:none;
   }
 }
+
+
+/* Consistent premium Lucide icon treatment and purple library counts. */
+.library-switcher .library-tab-icon {
+  color:#8058e8;
+  background:linear-gradient(145deg,rgba(151,119,255,.18),rgba(125,96,226,.09));
+  border:1px solid rgba(139,105,235,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 5px 16px rgba(111,82,196,.06);
+}
+.library-switcher .library-tab-icon svg {
+  width:34px;
+  height:34px;
+  stroke:currentColor;
+}
+.library-switcher .library-tab-copy small .library-tab-count {
+  color:#8058e8 !important;
+  -webkit-text-fill-color:#8058e8 !important;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+html:not([data-theme="light"]) .library-switcher .library-tab-copy small .library-tab-count {
+  color:#b49aff !important;
+  -webkit-text-fill-color:#b49aff !important;
+}
