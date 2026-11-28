@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Layers3, Images, Clapperboard, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight, Info, Bell, ChevronDown } from "lucide-react";
+import { Layers3, Images, Clapperboard, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight, Info, Bell, ChevronDown, Code2, PanelsTopLeft } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Media = {
@@ -177,6 +177,9 @@ export default function Home() {
   const images = items.filter((x) => x.media_type === "Image").length;
   const videos = items.filter((x) => x.media_type === "Video").length;
   const bytes = items.reduce((n, x) => n + (x.size_bytes || 0), 0);
+  const photoBytes = items.filter((item) => item.media_type === "Image").reduce((sum, item) => sum + (item.size_bytes || 0), 0);
+  const videoBytes = items.filter((item) => item.media_type === "Video").reduce((sum, item) => sum + (item.size_bytes || 0), 0);
+  const totalTrackedStorage = photoBytes + videoBytes + (storageUsage?.database.bytes || 0) + (storageUsage?.backend.bytes || 0) + (storageUsage?.ai_models.bytes || 0) + frontendAssetBytes;
   const recentItems = items.slice(0, 4);
   const photoSearchResults = aiResults.filter((item) => item.media_type === "Image");
   const videoSearchResults = aiResults.filter((item) => item.media_type === "Video");
@@ -624,17 +627,17 @@ export default function Home() {
     </div>}
     {storageOpen && <div className="storage-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setStorageOpen(false); }}>
       <section className="storage-dialog" role="dialog" aria-modal="true" aria-labelledby="storage-dialog-title">
-        <header className="storage-dialog-header"><div><span className="eyebrow">STORAGE ANALYTICS</span><h2 id="storage-dialog-title">Storage breakdown</h2><p>Disk usage and indexed library counts are shown separately.</p></div><button type="button" className="editor-close" aria-label="Close storage details" onClick={() => setStorageOpen(false)}>×</button></header>
+        <header className="storage-dialog-header"><div><span className="eyebrow">STORAGE ANALYTICS</span><h2 id="storage-dialog-title">Storage breakdown</h2><p>Space used by your MediaVault library and its application components.</p></div><button type="button" className="editor-close" aria-label="Close storage details" onClick={() => setStorageOpen(false)}>×</button></header>
         {storageLoading && <div className="storage-loading">Measuring storage usage…</div>}
         {storageError && <div className="notice error">{storageError}</div>}
         {storageUsage && <><div className="storage-breakdown-grid">
-          <div className="storage-breakdown-item"><span className="storage-breakdown-icon photo">▧</span><span><strong>Stored photos</strong><small>{storageUsage.photos.count ?? 0} on disk · {images} in library</small></span><b>{formatStorage(storageUsage.photos.bytes)}</b></div>
-          <div className="storage-breakdown-item"><span className="storage-breakdown-icon video">▷</span><span><strong>Stored videos</strong><small>{storageUsage.videos.count ?? 0} on disk · {videos} in library</small></span><b>{formatStorage(storageUsage.videos.bytes)}</b></div>
-          <div className="storage-breakdown-item"><span className="storage-breakdown-icon database">▤</span><span><strong>Database</strong><small>SQLite database and journal files</small></span><b>{formatStorage(storageUsage.database.bytes)}</b></div>
-          <div className="storage-breakdown-item"><span className="storage-breakdown-icon backend">⌘</span><span><strong>Backend source</strong><small>API code and configuration</small></span><b>{formatStorage(storageUsage.backend.bytes)}</b></div>
-          <div className="storage-breakdown-item"><span className="storage-breakdown-icon model">✧</span><span><strong>AI model cache</strong><small>Model files visible to the API host</small></span><b>{formatStorage(storageUsage.ai_models.bytes)}</b></div>
-          <div className="storage-breakdown-item"><span className="storage-breakdown-icon frontend">◫</span><span><strong>Frontend assets</strong><small>Loaded same-origin JS, CSS and assets · estimate</small></span><b>{formatStorage(frontendAssetBytes)}</b></div>
-        </div><div className="storage-total-row"><span>Backend measured total</span><strong>{formatStorage(storageUsage.backend_total_bytes)}</strong></div><p className="storage-scope-note">{storageUsage.scope_note} Frontend size is an estimate of assets loaded in this browser session, not the full source repository. Browser cache and serverless deployment packaging can affect measurements.</p></>}
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon photo"><Images size={21} strokeWidth={1.9} /></span><span><strong>Photos</strong><small>{images} photos in your library</small></span><b>{formatStorage(photoBytes)}</b></div>
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon video"><Clapperboard size={21} strokeWidth={1.9} /></span><span><strong>Videos</strong><small>{videos} videos in your library</small></span><b>{formatStorage(videoBytes)}</b></div>
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon database"><Database size={21} strokeWidth={1.9} /></span><span><strong>Database storage</strong><small>SQLite database and journal files</small></span><b>{formatStorage(storageUsage.database.bytes)}</b></div>
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon backend"><Code2 size={21} strokeWidth={1.9} /></span><span><strong>Backend storage</strong><small>API code and configuration</small></span><b>{formatStorage(storageUsage.backend.bytes)}</b></div>
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon model"><BrainCircuit size={21} strokeWidth={1.9} /></span><span><strong>AI model storage</strong><small>Model files available to the API host</small></span><b>{formatStorage(storageUsage.ai_models.bytes)}</b></div>
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon frontend"><PanelsTopLeft size={21} strokeWidth={1.9} /></span><span><strong>Frontend storage</strong><small>Loaded app assets · estimated</small></span><b>{formatStorage(frontendAssetBytes)}</b></div>
+        </div><div className="storage-total-row"><span>Total MediaVault storage</span><strong>{formatStorage(totalTrackedStorage)}</strong></div><p className="storage-scope-note">Photos and videos are calculated from files currently listed in your library. Backend and database figures are measured on the API host. Frontend storage is an estimate of assets loaded in this browser session.</p></>}
         <div className="storage-dialog-actions"><button className="button secondary" onClick={() => void openStorageDetails()} disabled={storageLoading}>Refresh measurements</button><button className="button primary" onClick={() => setStorageOpen(false)}>Done</button></div>
       </section>
     </div>}
