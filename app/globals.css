@@ -1300,3 +1300,29 @@ html:not([data-theme="light"]) .dashboard-search{background:rgba(20,18,35,.75);b
 @media(max-width:1180px){.home-dashboard-layout{grid-template-columns:190px minmax(0,1fr);gap:17px}.workspace-overview{grid-template-columns:1fr;align-items:stretch}}
 @media(max-width:850px){.home-dashboard-layout{grid-template-columns:1fr}.dashboard-sidebar{min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px}.sidebar-brand,.sidebar-label,.sidebar-spacer,.sidebar-storage,.sidebar-footer{display:none}.sidebar-link{justify-content:center;padding:0 6px;font-size:10px;gap:6px}.sidebar-link svg{width:16px}}
 @media(max-width:560px){.home-shell{width:calc(100% - 24px);padding-top:10px}.dashboard-topbar{grid-template-columns:minmax(0,1fr) auto;gap:8px}.dashboard-search{height:42px;padding:0 9px;gap:7px}.dashboard-search span,.workspace-status{display:none}.sidebar-link{flex-direction:column;min-height:55px;font-size:9px;gap:3px}.workspace-actions .feature-grid{grid-template-columns:1fr}.recent-grid{gap:6px}.recent-uploads{padding:13px}}
+
+/* Screenshot-matched dashboard top bar */
+.dashboard-topbar{grid-template-columns:240px minmax(260px,1fr) auto;gap:26px;min-height:66px;padding:0 8px 12px;border-bottom:1px solid rgba(112,91,160,.09)}
+.dashboard-brand{min-width:0;display:flex;align-items:center;gap:10px}
+.dashboard-brand .brand-logo{width:42px;height:42px;object-fit:contain}
+.dashboard-brand .brand-title{font-size:23px;letter-spacing:-.8px}
+.dashboard-brand .brand-caption{display:none}
+.dashboard-search{width:100%;max-width:880px;height:46px;border-radius:999px;padding:0 16px;background:linear-gradient(100deg,rgba(250,248,255,.96),rgba(242,237,255,.86));border-color:rgba(133,103,213,.12)}
+.dashboard-search input{font-size:13px}
+.dashboard-account{display:flex;align-items:center;justify-content:flex-end;gap:24px;min-width:205px}
+.notification-wrap,.profile-wrap{position:relative}
+.notification-button{position:relative;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:var(--mv-ink);cursor:pointer;transition:background .2s}
+.notification-button:hover{background:rgba(130,92,220,.09)}
+.notification-button i{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#7545ec;border:2px solid var(--mv-surface)}
+.profile-button{display:flex;align-items:center;gap:11px;min-height:46px;padding:0 8px 0 0;border:0;background:transparent;color:var(--mv-ink);font:600 13px Inter,Arial,sans-serif;cursor:pointer}
+.profile-button>svg{color:var(--mv-muted)}
+.profile-avatar{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#eee4ff,#d9c8ff);color:#2d2344;font-size:17px;font-weight:800}
+.header-popover{position:absolute;z-index:30;top:calc(100% + 12px);right:0;width:220px;padding:13px;border:1px solid rgba(130,100,200,.18);border-radius:15px;background:var(--mv-surface);color:var(--mv-ink);box-shadow:0 16px 42px rgba(42,30,80,.16)}
+.notification-popover strong,.profile-popover-name{display:block;font-size:13px;font-weight:800;margin-bottom:8px}
+.notification-popover p{margin:0;color:var(--mv-muted);font-size:12px}
+.profile-popover button{width:100%;display:flex;align-items:center;gap:9px;padding:10px 8px;border:0;border-radius:9px;background:transparent;color:var(--mv-ink);text-align:left;font:500 12px Inter,Arial,sans-serif;cursor:pointer}
+.profile-popover button:hover{background:rgba(130,92,220,.09)}
+html:not([data-theme="light"]) .dashboard-search{background:linear-gradient(100deg,rgba(28,23,48,.96),rgba(37,28,61,.9));border-color:rgba(167,148,255,.2)}
+html:not([data-theme="light"]) .profile-avatar{background:linear-gradient(145deg,#49356f,#32254e);color:#f5efff}
+@media(max-width:1000px){.dashboard-topbar{grid-template-columns:190px minmax(180px,1fr) auto;gap:14px}.dashboard-account{gap:12px;min-width:155px}.dashboard-brand .brand-title{font-size:20px}}
+@media(max-width:700px){.dashboard-topbar{grid-template-columns:1fr auto;gap:10px}.dashboard-brand{grid-column:1;grid-row:1}.dashboard-search{grid-column:1/-1;grid-row:2;max-width:none}.dashboard-account{grid-column:2;grid-row:1;min-width:0;gap:8px}.profile-button strong{display:none}.profile-avatar{width:38px;height:38px}.notification-button{width:38px;height:38px}}
