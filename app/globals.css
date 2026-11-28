@@ -2201,3 +2201,85 @@ html[data-theme="light"] .premium-upload-icon {
     animation:none !important;
   }
 }
+
+
+/* Gentle ambient motion for the main MediaVault hero panels. */
+.home-hero .hero-copy,
+.home-hero .hero-art-card {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-size:160% 160%,100% 100%;
+  animation:mvHeroGradientDrift 22s ease-in-out infinite alternate;
+}
+.home-hero .hero-copy::before,
+.home-hero .hero-art-card::before,
+.home-hero .hero-art-card::after {
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+.home-hero .hero-copy::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  width:260px;
+  height:260px;
+  top:-155px;
+  right:12%;
+  border-radius:50%;
+  border:1px solid rgba(145,117,232,.13);
+  background:radial-gradient(circle,rgba(155,128,244,.10),rgba(155,128,244,.025) 62%,transparent 72%);
+  box-shadow:0 0 0 24px rgba(145,117,232,.025),0 0 0 52px rgba(145,117,232,.018);
+  animation:mvHeroOrbFloat 15s ease-in-out infinite;
+}
+.home-hero .hero-copy::after {
+  animation:mvHeroOrbitBreath 12s ease-in-out infinite;
+}
+.home-hero .hero-copy > *,
+.home-hero .hero-art-card > * {
+  position:relative;
+  z-index:1;
+}
+.home-hero .hero-art-card::before {
+  animation:mvHeroRingPulse 10s ease-in-out infinite;
+  transform-origin:center;
+}
+.home-hero .hero-art-card::after {
+  animation:mvHeroRingPulse 13s ease-in-out infinite reverse;
+  transform-origin:center;
+}
+.home-hero .hero-art-card .hero-brand-art {
+  animation:mvHeroLogoFloat 6s ease-in-out infinite;
+  filter:drop-shadow(0 12px 24px rgba(120,82,220,.14));
+}
+@keyframes mvHeroGradientDrift {
+  0% { background-position:0% 40%,0 0; }
+  100% { background-position:100% 60%,0 0; }
+}
+@keyframes mvHeroOrbFloat {
+  0%,100% { transform:translate3d(0,0,0) scale(1); opacity:.72; }
+  50% { transform:translate3d(-18px,20px,0) scale(1.06); opacity:1; }
+}
+@keyframes mvHeroOrbitBreath {
+  0%,100% { transform:scale(1); opacity:.72; }
+  50% { transform:scale(1.045); opacity:1; }
+}
+@keyframes mvHeroRingPulse {
+  0%,100% { transform:scale(.985); opacity:.72; }
+  50% { transform:scale(1.035); opacity:1; }
+}
+@keyframes mvHeroLogoFloat {
+  0%,100% { transform:translateY(0) rotate(-1deg); }
+  50% { transform:translateY(-7px) rotate(1deg); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .home-hero .hero-copy,
+  .home-hero .hero-art-card,
+  .home-hero .hero-copy::before,
+  .home-hero .hero-copy::after,
+  .home-hero .hero-art-card::before,
+  .home-hero .hero-art-card::after,
+  .home-hero .hero-art-card .hero-brand-art {
+    animation:none !important;
+  }
+}
