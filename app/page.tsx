@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Layers3, Images, Clapperboard, HardDrive } from "lucide-react";
+import { Layers3, Images, Clapperboard, HardDrive, Search, Upload, BrainCircuit } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Media = {
@@ -409,7 +409,7 @@ export default function Home() {
         <div className="hero-art-card"><img className="hero-brand-art" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><h2>MediaVault</h2><div className="eyebrow">STORE · DISCOVER · ORGANIZE</div></div></section>
       <section><h2 className="section-title">Dashboard Overview</h2><p className="section-sub">A live snapshot of your saved media collection.</p>
         <div className="metrics"><Metric icon={<Layers3/>} tone="assets" label="Total Assets" value={items.length} note="View all uploaded files" onClick={() => { setFilter("All"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<Images/>} tone="images" label="Images" value={images} note="Browse your photos" onClick={() => { setFilter("Image"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<Clapperboard/>} tone="videos" label="Videos" value={videos} note="Browse your videos" onClick={() => { setFilter("Video"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<HardDrive/>} tone="storage" label="Storage Used" value={`${(bytes / (1024 * 1024)).toFixed(2)} MB`} note="View largest files first" onClick={() => { setFilter("All"); setSortBySize(true); setSearch(""); navigateToPage("Media Library"); }}/></div></section>
-      <section><h2 className="section-title">Your Workspace</h2><div className="feature-grid"><Feature icon="🔎" title="Explore Your Media" text="Search filenames, inspect AI descriptions and filter by media type." action="Open Library →" onClick={() => navigateToPage("Media Library")}/><Feature icon="📤" title="Upload Center" text="Save images and videos to disk storage with SQLite metadata." action="Upload Media →" onClick={() => navigateToPage("Upload Media")}/><Feature icon="🧠" title="AI Visual Search" text="Find media by description or visual similarity." action="Search with AI →" onClick={() => navigateToPage("AI Search")}/></div></section>
+      <section><h2 className="section-title">Your Workspace</h2><div className="feature-grid"><Feature icon={<Search/>} tone="explore" title="Explore Your Media" text="Search filenames, inspect AI descriptions and filter by media type." action="Open Library →" onClick={() => navigateToPage("Media Library")}/><Feature icon={<Upload/>} tone="upload" title="Upload Center" text="Save images and videos to disk storage with SQLite metadata." action="Upload Media →" onClick={() => navigateToPage("Upload Media")}/><Feature icon={<BrainCircuit/>} tone="ai" title="AI Visual Search" text="Find media by description or visual similarity." action="Search with AI →" onClick={() => navigateToPage("AI Search")}/></div></section>
     </>}
 
     {page === "Media Library" && <><Hero eyebrow="YOUR DIGITAL COLLECTION" title={<>Explore Your <span>Media.</span></>} text="Browse your saved photos and videos in separate, organized libraries."/>
@@ -495,5 +495,5 @@ export default function Home() {
   </main>;
 }
 function Metric({icon,tone,label,value,note,onClick}:{icon:React.ReactNode;tone:"assets"|"images"|"videos"|"storage";label:string;value:string|number;note:string;onClick:()=>void}) { return <button type="button" className={`metric metric-${tone}`} onClick={onClick} aria-label={`${label}: ${value}. ${note}`}><span className="metric-icon">{icon}</span><span className="metric-label">{label}</span><span className="metric-number">{value}</span><span className="metric-note">{note}</span></button>; }
-function Feature({icon,title,text,action,onClick}:{icon:string;title:string;text:string;action:string;onClick:()=>void}) { return <div className="feature-card"><div className="feature-icon">{icon}</div><div className="feature-name">{title}</div><p>{text}</p><button className="button secondary small" onClick={onClick}>{action}</button></div>; }
+function Feature({icon,tone,title,text,action,onClick}:{icon:React.ReactNode;tone:"explore"|"upload"|"ai";title:string;text:string;action:string;onClick:()=>void}) { return <div className={`feature-card feature-${tone}`}><div className="feature-icon">{icon}</div><div className="feature-name">{title}</div><p>{text}</p><button className="button secondary small" onClick={onClick}>{action}</button></div>; }
 function Hero({eyebrow,title,text}:{eyebrow:string;title:React.ReactNode;text:string}) { return <section className="page-hero"><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{text}</p></section>; }
