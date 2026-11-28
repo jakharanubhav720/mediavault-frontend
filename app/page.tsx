@@ -14,6 +14,11 @@ type Page = typeof pages[number];
 
 export default function Home() {
   const [page, setPage] = useState<Page>("Home");
+
+  function navigateToPage(nextPage: Page) {
+    setPage(nextPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
   const [themeMode, setThemeMode] = useState<"system" | "light" | "dark">("system");
   useEffect(() => {
     const saved = window.localStorage.getItem("mediavault-theme");
@@ -392,7 +397,7 @@ export default function Home() {
 
   return <main className="shell">
     <header className="topbar"><div className="brand"><img className="brand-logo" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><div className="brand-copy"><div className="brand-title">Media<span>Vault</span></div><div className="brand-caption">MULTIMEDIA DATABASE SYSTEM</div></div></div>
-      <nav aria-label="Main navigation">{pages.map((p) => <button key={p} onClick={() => { setPage(p); setStatus(""); }} className={`nav-button ${page === p ? "active" : ""}`}>{p}</button>)}<Link className="nav-button organize-nav" href="/organize" prefetch>✨ Organize</Link></nav><button type="button" className="theme-toggle" onClick={cycleTheme} aria-label={`Change appearance. Current setting: ${themeLabel}`} title={themeLabel}><span aria-hidden="true">{themeIcon}</span><span className="theme-toggle-label">{themeMode === "system" ? "Auto" : themeMode === "light" ? "Light" : "Dark"}</span></button>
+      <nav aria-label="Main navigation">{pages.map((p) => <button key={p} onClick={() => { navigateToPage(p); setStatus(""); }} className={`nav-button ${page === p ? "active" : ""}`}>{p}</button>)}<Link className="nav-button organize-nav" href="/organize" prefetch>✨ Organize</Link></nav><button type="button" className="theme-toggle" onClick={cycleTheme} aria-label={`Change appearance. Current setting: ${themeLabel}`} title={themeLabel}><span aria-hidden="true">{themeIcon}</span><span className="theme-toggle-label">{themeMode === "system" ? "Auto" : themeMode === "light" ? "Light" : "Dark"}</span></button>
     </header>
     <div className="rule" />
     {apiOk === false && <div className="notice error">Backend connection issue: {status || "Render API is not responding."}</div>}
@@ -400,11 +405,11 @@ export default function Home() {
 
     {page === "Home" && <>
       <section className="home-hero"><div className="hero-copy"><div className="eyebrow">YOUR DIGITAL ASSET HUB</div><h1>Your Media.<br/><span>Organized Smarter.</span></h1><p>Upload, discover, preview and organize images and videos in a persistent multimedia workspace powered by SQLite and AI search.</p>
-        <div className="actions"><button className="button primary" onClick={() => setPage("Media Library")}>Explore Media →</button><button className="button secondary" onClick={() => setPage("Upload Media")}>＋ Upload Your Files</button><button className="button secondary" onClick={() => setPage("AI Search")}>✨ Try AI Search</button></div></div>
+        <div className="actions"><button className="button primary" onClick={() => navigateToPage("Media Library")}>Explore Media →</button><button className="button secondary" onClick={() => navigateToPage("Upload Media")}>＋ Upload Your Files</button><button className="button secondary" onClick={() => navigateToPage("AI Search")}>✨ Try AI Search</button></div></div>
         <div className="hero-art-card"><img className="hero-brand-art" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><h2>MediaVault</h2><div className="eyebrow">STORE · DISCOVER · ORGANIZE</div></div></section>
       <section><h2 className="section-title">Dashboard Overview</h2><p className="section-sub">A live snapshot of your saved media collection.</p>
-        <div className="metrics"><Metric icon={<Layers3/>} tone="assets" label="Total Assets" value={items.length} note="View all uploaded files" onClick={() => { setFilter("All"); setSortBySize(false); setSearch(""); setPage("Media Library"); }}/><Metric icon={<Images/>} tone="images" label="Images" value={images} note="Browse your photos" onClick={() => { setFilter("Image"); setSortBySize(false); setSearch(""); setPage("Media Library"); }}/><Metric icon={<Clapperboard/>} tone="videos" label="Videos" value={videos} note="Browse your videos" onClick={() => { setFilter("Video"); setSortBySize(false); setSearch(""); setPage("Media Library"); }}/><Metric icon={<HardDrive/>} tone="storage" label="Storage Used" value={`${(bytes / (1024 * 1024)).toFixed(2)} MB`} note="View largest files first" onClick={() => { setFilter("All"); setSortBySize(true); setSearch(""); setPage("Media Library"); }}/></div></section>
-      <section><h2 className="section-title">Your Workspace</h2><div className="feature-grid"><Feature icon="🔎" title="Explore Your Media" text="Search filenames, inspect AI descriptions and filter by media type." action="Open Library →" onClick={() => setPage("Media Library")}/><Feature icon="📤" title="Upload Center" text="Save images and videos to disk storage with SQLite metadata." action="Upload Media →" onClick={() => setPage("Upload Media")}/><Feature icon="🧠" title="AI Visual Search" text="Find media by description or visual similarity." action="Search with AI →" onClick={() => setPage("AI Search")}/></div></section>
+        <div className="metrics"><Metric icon={<Layers3/>} tone="assets" label="Total Assets" value={items.length} note="View all uploaded files" onClick={() => { setFilter("All"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<Images/>} tone="images" label="Images" value={images} note="Browse your photos" onClick={() => { setFilter("Image"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<Clapperboard/>} tone="videos" label="Videos" value={videos} note="Browse your videos" onClick={() => { setFilter("Video"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<HardDrive/>} tone="storage" label="Storage Used" value={`${(bytes / (1024 * 1024)).toFixed(2)} MB`} note="View largest files first" onClick={() => { setFilter("All"); setSortBySize(true); setSearch(""); navigateToPage("Media Library"); }}/></div></section>
+      <section><h2 className="section-title">Your Workspace</h2><div className="feature-grid"><Feature icon="🔎" title="Explore Your Media" text="Search filenames, inspect AI descriptions and filter by media type." action="Open Library →" onClick={() => navigateToPage("Media Library")}/><Feature icon="📤" title="Upload Center" text="Save images and videos to disk storage with SQLite metadata." action="Upload Media →" onClick={() => navigateToPage("Upload Media")}/><Feature icon="🧠" title="AI Visual Search" text="Find media by description or visual similarity." action="Search with AI →" onClick={() => navigateToPage("AI Search")}/></div></section>
     </>}
 
     {page === "Media Library" && <><Hero eyebrow="YOUR DIGITAL COLLECTION" title={<>Explore Your <span>Media.</span></>} text="Browse your saved photos and videos in separate, organized libraries."/>
