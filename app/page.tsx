@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Layers3, Images, Clapperboard, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight, Info, Bell, ChevronDown, Code2, PanelsTopLeft } from "lucide-react";
+import { Layers3, Images, Clapperboard, LayoutGrid, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight, Info, Bell, ChevronDown, Code2, PanelsTopLeft } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Media = {
@@ -546,12 +546,12 @@ export default function Home() {
 
     {page === "Media Library" && <><Hero eyebrow="YOUR DIGITAL COLLECTION" title={<>Explore Your <span>Media.</span></>} text="Browse your saved photos and videos in separate, organized libraries."/>
       <div className="library-switcher" role="tablist" aria-label="Media library type">
-        <button type="button" role="tab" aria-selected={filter === "All"} className={`library-tab ${filter === "All" ? "active" : ""}`} onClick={() => { setFilter("All"); setSortBySize(false); }}><span className="library-tab-icon">▦</span><span className="library-tab-copy"><strong>All Media</strong><small>{items.length} assets</small></span></button>
+        <button type="button" role="tab" aria-selected={filter === "All"} className={`library-tab ${filter === "All" ? "active" : ""}`} onClick={() => { setFilter("All"); setSortBySize(false); }}><span className="library-tab-icon"><LayoutGrid size={34} strokeWidth={1.7}/></span><span className="library-tab-copy"><strong>All Media</strong><small><span className="library-tab-count">{items.length}</span> assets</small></span></button>
         <button type="button" role="tab" aria-selected={filter === "Image"} className={`library-tab ${filter === "Image" ? "active" : ""}`} onClick={() => { setFilter("Image"); setSortBySize(false); }}>
-          <span className="library-tab-icon">▧</span><span className="library-tab-copy"><strong>Photo Library</strong><small><span className="library-tab-count">{images}</span> {images === 1 ? "photo" : "photos"}</small></span>
+          <span className="library-tab-icon"><Images size={34} strokeWidth={1.7}/></span><span className="library-tab-copy"><strong>Photo Library</strong><small><span className="library-tab-count">{images}</span> {images === 1 ? "photo" : "photos"}</small></span>
         </button>
         <button type="button" role="tab" aria-selected={filter === "Video"} className={`library-tab ${filter === "Video" ? "active" : ""}`} onClick={() => { setFilter("Video"); setSortBySize(false); }}>
-          <span className="library-tab-icon">▷</span><span className="library-tab-copy"><strong>Video Library</strong><small><span className="library-tab-count">{videos}</span> {videos === 1 ? "video" : "videos"}</small></span>
+          <span className="library-tab-icon"><Clapperboard size={34} strokeWidth={1.7}/></span><span className="library-tab-copy"><strong>Video Library</strong><small><span className="library-tab-count">{videos}</span> {videos === 1 ? "video" : "videos"}</small></span>
         </button>
       </div>
       <div className="toolbar"><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={filter === "Video" ? "Search video filename or description…" : filter === "All" ? "Search all media…" : "Search photo filename or description…"}/><button className="button secondary" onClick={() => void loadMedia()}>Refresh</button></div>
