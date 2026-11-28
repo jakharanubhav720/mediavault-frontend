@@ -949,3 +949,12 @@ html[data-theme="light"] .library-tab .library-tab-count {
   color: #7657d8 !important;
   font-weight: 800 !important;
 }
+
+
+/* Stronger, clearer primary navigation typography */
+.topbar nav .nav-button {
+  font-weight: 700;
+}
+.topbar nav .organize-nav {
+  font-weight: 750;
+}
