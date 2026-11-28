@@ -1130,3 +1130,26 @@ html[data-theme="light"] .home-hero .hero-art-card > * {
   position: relative;
   z-index: 1;
 }
+
+
+/* Keep each dashboard metric's own accent colour in Light Mode too */
+html[data-theme="light"] .metric-assets .metric-icon {
+  color: #7845e8 !important;
+  background: #f0e8ff !important;
+  border-color: #e2d3ff !important;
+}
+html[data-theme="light"] .metric-images .metric-icon {
+  color: #119bd5 !important;
+  background: #e2f5ff !important;
+  border-color: #c9ebff !important;
+}
+html[data-theme="light"] .metric-videos .metric-icon {
+  color: #df3d98 !important;
+  background: #ffe7f3 !important;
+  border-color: #ffd3e8 !important;
+}
+html[data-theme="light"] .metric-storage .metric-icon {
+  color: #d98216 !important;
+  background: #fff0df !important;
+  border-color: #ffe1bd !important;
+}
