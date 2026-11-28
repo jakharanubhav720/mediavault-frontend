@@ -1376,3 +1376,22 @@ html:not([data-theme="light"]) .profile-avatar{background:linear-gradient(145deg
   .dashboard-search { grid-column: 1 / -1; grid-row: 2; width: 100%; }
   .dashboard-account { grid-column: 2; grid-row: 1; width: auto; }
 }
+
+/* Functional global media search and live suggestion panel */
+.dashboard-search-wrap{position:relative;grid-column:2;grid-row:1;width:100%;max-width:none;min-width:0;z-index:40}
+.dashboard-search-wrap .dashboard-search{width:100%;max-width:none}
+.dashboard-search kbd{flex:0 0 auto;padding:5px 9px;border:1px solid rgba(110,94,150,.2);border-radius:9px;background:rgba(255,255,255,.28);color:#817b90;font:500 12px Inter,Arial,sans-serif;white-space:nowrap}
+.dashboard-search .search-clear{width:24px;height:24px;place-items:center;border:0;border-radius:50%;background:rgba(125,95,190,.12);color:var(--mv-muted);font-size:19px;line-height:1;cursor:pointer}
+.search-suggestions{position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:80;overflow:hidden;padding:9px;border:1px solid rgba(132,105,205,.2);border-radius:17px;background:var(--mv-surface);color:var(--mv-ink);box-shadow:0 22px 55px rgba(42,30,80,.18);backdrop-filter:blur(24px)}
+.search-suggestions-heading{padding:9px 11px 7px;color:var(--mv-muted);font-size:9px;font-weight:800;letter-spacing:1.4px}
+.search-suggestion{width:100%;display:flex;align-items:center;gap:11px;padding:10px 11px;border:0;border-radius:11px;background:transparent;color:var(--mv-ink);text-align:left;cursor:pointer;transition:background .16s}
+.search-suggestion:hover{background:rgba(130,92,220,.09)}
+.search-suggestion-icon{width:35px;height:35px;display:grid;place-items:center;flex:0 0 auto;border-radius:10px;background:rgba(133,95,225,.12);color:#8257df}
+.search-suggestion-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.search-suggestion-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700}
+.search-suggestion-copy small{color:var(--mv-muted);font-size:10px}
+.search-suggestion>svg:last-child{color:var(--mv-muted)}
+.search-no-results{padding:17px 11px;color:var(--mv-muted);font-size:12px}
+.search-all-results{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:5px;padding:11px;border:0;border-top:1px solid var(--mv-line);border-radius:0 0 10px 10px;background:transparent;color:#8054df;font:700 11px Inter,Arial,sans-serif;cursor:pointer}
+.search-all-results:hover{background:rgba(130,92,220,.07)}
+@media(max-width:700px){.dashboard-search-wrap{grid-column:1/-1;grid-row:2}.dashboard-search kbd{display:none}}
