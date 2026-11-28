@@ -396,7 +396,7 @@ export default function Home() {
     {page === "Home" && <>
       <section className="home-hero"><div className="hero-copy"><div className="eyebrow">YOUR DIGITAL ASSET HUB</div><h1>Your Media.<br/><span>Organized Smarter.</span></h1><p>Upload, discover, preview and organize images and videos in a persistent multimedia workspace powered by SQLite and AI search.</p>
         <div className="actions"><button className="button primary" onClick={() => setPage("Media Library")}>Explore Media →</button><button className="button secondary" onClick={() => setPage("Upload Media")}>＋ Upload Your Files</button><button className="button secondary" onClick={() => setPage("AI Search")}>✨ Try AI Search</button></div></div>
-        <div className="hero-art-card"><div className="big-icon">▣</div><h2>MediaVault</h2><div className="eyebrow">STORE · DISCOVER · ORGANIZE</div></div></section>
+        <div className="hero-art-card"><img className="hero-brand-art" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><h2>MediaVault</h2><div className="eyebrow">STORE · DISCOVER · ORGANIZE</div></div></section>
       <section><h2 className="section-title">Dashboard Overview</h2><p className="section-sub">A live snapshot of your saved media collection.</p>
         <div className="metrics"><Metric icon="🗂️" label="Total Assets" value={items.length} note="Files in database"/><Metric icon="🖼️" label="Images" value={images} note="Image assets"/><Metric icon="🎬" label="Videos" value={videos} note="Video assets"/><Metric icon="💾" label="Storage Used" value={`${(bytes / (1024 * 1024)).toFixed(2)} MB`} note="Uploaded file size"/></div></section>
       <section><h2 className="section-title">Your Workspace</h2><div className="feature-grid"><Feature icon="🔎" title="Explore Your Media" text="Search filenames, inspect AI descriptions and filter by media type." action="Open Library →" onClick={() => setPage("Media Library")}/><Feature icon="📤" title="Upload Center" text="Save images and videos to disk storage with SQLite metadata." action="Upload Media →" onClick={() => setPage("Upload Media")}/><Feature icon="🧠" title="AI Visual Search" text="Find media by description or visual similarity." action="Search with AI →" onClick={() => setPage("AI Search")}/></div></section>
@@ -480,7 +480,7 @@ export default function Home() {
         </div>
       </section>
     </div>}
-    <footer className="footer">◈ MediaVault · Multimedia Database Management System <span>Store · Discover · Organize</span></footer>
+    <footer className="footer"><img className="footer-logo" src="/mediavault-logo.svg" alt=""/> MediaVault · Multimedia Database Management System <span>Store · Discover · Organize</span></footer>
   </main>;
 }
 function Metric({icon,label,value,note}:{icon:string;label:string;value:string|number;note:string}) { return <div className="metric"><div className="metric-icon">{icon}</div><div className="metric-label">{label}</div><div className="metric-number">{value}</div><div className="metric-note">{note}</div></div>; }
