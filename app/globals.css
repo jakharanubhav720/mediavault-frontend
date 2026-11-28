@@ -1100,3 +1100,33 @@ button.metric .metric-label,
 button.metric .metric-number,
 button.metric .metric-note { display: block; width: 100%; }
 button.metric:hover .metric-note { color: var(--mv-accent, #8b5cf6); }
+
+
+/* Restore the decorative bubble/orbit glow in Light Mode */
+html[data-theme="light"] .home-hero .hero-copy::after {
+  z-index: 0;
+  border-color: rgba(133, 101, 224, .24);
+  box-shadow:
+    0 0 0 28px rgba(139, 105, 232, .055),
+    0 0 0 58px rgba(139, 105, 232, .035),
+    0 0 70px rgba(139, 105, 232, .08);
+  pointer-events: none;
+}
+html[data-theme="light"] .home-hero .hero-copy > * {
+  position: relative;
+  z-index: 1;
+}
+html[data-theme="light"] .home-hero .hero-art-card::before,
+html[data-theme="light"] .home-hero .hero-art-card::after {
+  z-index: 0;
+  border-color: rgba(132, 104, 218, .24);
+  box-shadow:
+    0 0 55px rgba(150, 119, 239, .17),
+    inset 0 0 45px rgba(150, 119, 239, .07),
+    0 0 0 22px rgba(150, 119, 239, .035);
+  pointer-events: none;
+}
+html[data-theme="light"] .home-hero .hero-art-card > * {
+  position: relative;
+  z-index: 1;
+}
