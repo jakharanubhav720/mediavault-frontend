@@ -2036,3 +2036,44 @@ html:not([data-theme="light"]) .storage-breakdown-item { background:rgba(255,255
   .storage-breakdown-grid { grid-template-columns:1fr; }
   .storage-breakdown-item { grid-template-columns:38px minmax(0,1fr) auto;padding:11px; }
 }
+
+
+/* Storage analytics: enforce readable contrast in both themes. */
+html[data-theme="light"] .storage-dialog {
+  color: #292536 !important;
+  background: rgba(255,255,255,.985) !important;
+}
+html[data-theme="light"] .storage-dialog-header h2,
+html[data-theme="light"] .storage-breakdown-item strong,
+html[data-theme="light"] .storage-breakdown-item b,
+html[data-theme="light"] .storage-total-row,
+html[data-theme="light"] .storage-total-row strong {
+  color: #292536 !important;
+}
+html[data-theme="light"] .storage-dialog-header p,
+html[data-theme="light"] .storage-scope-note,
+html[data-theme="light"] .storage-breakdown-item small,
+html[data-theme="light"] .storage-loading {
+  color: #706a7e !important;
+}
+html[data-theme="light"] .storage-breakdown-item {
+  background: #f8f6fc !important;
+  border-color: rgba(116,91,173,.20) !important;
+}
+html:not([data-theme="light"]) .storage-dialog {
+  color: #f4f0ff !important;
+  background: rgba(24,21,39,.985) !important;
+}
+html:not([data-theme="light"]) .storage-dialog-header h2,
+html:not([data-theme="light"]) .storage-breakdown-item strong,
+html:not([data-theme="light"]) .storage-breakdown-item b,
+html:not([data-theme="light"]) .storage-total-row,
+html:not([data-theme="light"]) .storage-total-row strong {
+  color: #f4f0ff !important;
+}
+html:not([data-theme="light"]) .storage-dialog-header p,
+html:not([data-theme="light"]) .storage-scope-note,
+html:not([data-theme="light"]) .storage-breakdown-item small,
+html:not([data-theme="light"]) .storage-loading {
+  color: #b9b1ca !important;
+}
