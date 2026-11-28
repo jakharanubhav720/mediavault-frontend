@@ -106,7 +106,7 @@ export default function Home() {
     };
     const closeOnOutsideClick = (event: PointerEvent) => {
       const target = event.target as HTMLElement | null;
-      if (target && !target.closest(".dashboard-search-wrap, .notification-wrap, .profile-wrap")) setActiveHeaderPanel(null);
+      if (target && !target.closest(".dashboard-search, .search-suggestions, .notification-wrap, .profile-wrap")) setActiveHeaderPanel(null);
     };
     window.addEventListener("keydown", handleShortcut);
     document.addEventListener("pointerdown", closeOnOutsideClick);
