@@ -1179,3 +1179,94 @@ html[data-theme="light"] .metric:hover .metric-icon {
   transform: translateY(-2px) scale(1.06);
   box-shadow: 0 8px 22px rgba(126, 91, 220, .13);
 }
+
+
+/* Feature workspace cards: Lucide icons, individual pastel colours and bubble hover */
+.feature-card {
+  isolation: isolate;
+  overflow: hidden;
+}
+.feature-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 150px;
+  height: 150px;
+  top: -88px;
+  right: -78px;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, .075);
+  box-shadow: 0 0 0 22px rgba(139, 92, 246, .035), 0 0 35px rgba(139, 92, 246, .08);
+  transform: scale(1);
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), background .35s ease, box-shadow .35s ease;
+  pointer-events: none;
+}
+.feature-card:hover::after {
+  transform: scale(1.65);
+  background: rgba(139, 92, 246, .13);
+  box-shadow: 0 0 0 28px rgba(139, 92, 246, .045), 0 0 48px rgba(139, 92, 246, .14);
+}
+.feature-card .feature-icon {
+  position: relative;
+  z-index: 1;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 17px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease;
+}
+.feature-card .feature-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2.15;
+}
+.feature-card:hover .feature-icon {
+  transform: translateY(-2px) scale(1.07);
+}
+.feature-explore .feature-icon {
+  color: #7845e8;
+  background: #f0e8ff;
+  border: 1px solid #e2d3ff;
+}
+.feature-upload .feature-icon {
+  color: #119bd5;
+  background: #e2f5ff;
+  border: 1px solid #c9ebff;
+}
+.feature-ai .feature-icon {
+  color: #df3d98;
+  background: #ffe7f3;
+  border: 1px solid #ffd3e8;
+}
+html[data-theme="light"] .feature-explore .feature-icon {
+  color: #7845e8 !important;
+  background: #f0e8ff !important;
+  border-color: #e2d3ff !important;
+}
+html[data-theme="light"] .feature-upload .feature-icon {
+  color: #119bd5 !important;
+  background: #e2f5ff !important;
+  border-color: #c9ebff !important;
+}
+html[data-theme="light"] .feature-ai .feature-icon {
+  color: #df3d98 !important;
+  background: #ffe7f3 !important;
+  border-color: #ffd3e8 !important;
+}
+html[data-theme="light"] .feature-card::after {
+  background: rgba(126, 91, 220, .075);
+  box-shadow: 0 0 0 22px rgba(126, 91, 220, .035), 0 0 35px rgba(126, 91, 220, .08);
+}
+html[data-theme="light"] .feature-card:hover::after {
+  background: rgba(126, 91, 220, .13);
+  box-shadow: 0 0 0 28px rgba(126, 91, 220, .045), 0 0 48px rgba(126, 91, 220, .14);
+}
+html[data-theme="light"] .feature-card:hover {
+  border-color: rgba(126, 91, 220, .3);
+  box-shadow: 0 22px 48px rgba(72, 53, 130, .13);
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-card::after, .feature-card .feature-icon { transition: none !important; }
+}
