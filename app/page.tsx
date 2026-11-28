@@ -458,24 +458,6 @@ export default function Home() {
       <button type="button" className="theme-toggle" onClick={cycleTheme} aria-label={`Change appearance. Current setting: ${themeLabel}`} title={themeLabel}><span aria-hidden="true">{themeIcon}</span><span className="theme-toggle-label">{themeMode === "system" ? "Auto" : themeMode === "light" ? "Light" : "Dark"}</span></button>
     </>}</header>
     {page !== "Home" && <div className="rule" />}
-    {page !== "Home" && <div className="workspace-layout">
-      <aside className="dashboard-sidebar workspace-sidebar">
-        <div className="sidebar-brand"><img src="/mediavault-logo.svg" alt=""/><span>Media<span>Vault</span></span></div>
-        <div className="sidebar-label">WORKSPACE</div>
-        <button className="sidebar-link" onClick={() => navigateToPage("Home")}><HomeIcon size={18}/>Home</button>
-        <button className={`sidebar-link ${page === "Media Library" ? "active" : ""}`} onClick={() => { setFilter("All"); setSortBySize(false); navigateToPage("Media Library"); }}><FolderOpen size={18}/>My Media</button>
-        <button className={`sidebar-link ${page === "Upload Media" ? "active" : ""}`} onClick={() => navigateToPage("Upload Media")}><Upload size={18}/>Upload</button>
-        <button className={`sidebar-link ${page === "AI Search" ? "active" : ""}`} onClick={() => navigateToPage("AI Search")}><Search size={18}/>AI Search</button>
-        <Link className="sidebar-link" href="/organize"><Database size={18}/>Organize</Link>
-        <button className={`sidebar-link ${page === "About" ? "active" : ""}`} onClick={() => navigateToPage("About")}><Info size={18}/>About</button>
-        <div className="sidebar-spacer"/>
-        <div className="sidebar-storage"><div className="storage-heading"><HardDrive size={17}/><strong>Storage Used</strong></div><strong className="storage-value">{(bytes / (1024 * 1024)).toFixed(2)} MB</strong><span>{items.length} files in your library</span></div>
-        <div className="sidebar-footer"><span className={apiOk ? "status-dot online" : "status-dot"}/>{apiOk ? "Backend connected" : "Checking connection"}</div>
-      </aside>
-      <div className="workspace-page-content">
-    {apiOk === false && <div className="notice error">Backend connection issue: {status || "Render API is not responding."}</div>}
-    {status && page !== "Home" && <div className={`notice ${status.toLowerCase().includes("failed") || status.toLowerCase().includes("can't") ? "error" : ""}`}>{status}</div>}
-
     {page === "Home" && <div className="home-dashboard-layout">
       <aside className="dashboard-sidebar">
         <div className="sidebar-brand"><img src="/mediavault-logo.svg" alt=""/><span>Media<span>Vault</span></span></div>
@@ -503,6 +485,24 @@ export default function Home() {
       </section>
       </div>
     </div>}
+    {page !== "Home" && <div className="workspace-layout">
+      <aside className="dashboard-sidebar workspace-sidebar">
+        <div className="sidebar-brand"><img src="/mediavault-logo.svg" alt=""/><span>Media<span>Vault</span></span></div>
+        <div className="sidebar-label">WORKSPACE</div>
+        <button className="sidebar-link" onClick={() => navigateToPage("Home")}><HomeIcon size={18}/>Home</button>
+        <button className={`sidebar-link ${page === "Media Library" ? "active" : ""}`} onClick={() => { setFilter("All"); setSortBySize(false); navigateToPage("Media Library"); }}><FolderOpen size={18}/>My Media</button>
+        <button className={`sidebar-link ${page === "Upload Media" ? "active" : ""}`} onClick={() => navigateToPage("Upload Media")}><Upload size={18}/>Upload</button>
+        <button className={`sidebar-link ${page === "AI Search" ? "active" : ""}`} onClick={() => navigateToPage("AI Search")}><Search size={18}/>AI Search</button>
+        <Link className="sidebar-link" href="/organize"><Database size={18}/>Organize</Link>
+        <button className={`sidebar-link ${page === "About" ? "active" : ""}`} onClick={() => navigateToPage("About")}><Info size={18}/>About</button>
+        <div className="sidebar-spacer"/>
+        <div className="sidebar-storage"><div className="storage-heading"><HardDrive size={17}/><strong>Storage Used</strong></div><strong className="storage-value">{(bytes / (1024 * 1024)).toFixed(2)} MB</strong><span>{items.length} files in your library</span></div>
+        <div className="sidebar-footer"><span className={apiOk ? "status-dot online" : "status-dot"}/>{apiOk ? "Backend connected" : "Checking connection"}</div>
+      </aside>
+      <div className="workspace-page-content">
+    {apiOk === false && <div className="notice error">Backend connection issue: {status || "Render API is not responding."}</div>}
+    {status && page !== "Home" && <div className={`notice ${status.toLowerCase().includes("failed") || status.toLowerCase().includes("can't") ? "error" : ""}`}>{status}</div>}
+
     {page === "Media Library" && <><Hero eyebrow="YOUR DIGITAL COLLECTION" title={<>Explore Your <span>Media.</span></>} text="Browse your saved photos and videos in separate, organized libraries."/>
       <div className="library-switcher" role="tablist" aria-label="Media library type">
         <button type="button" role="tab" aria-selected={filter === "All"} className={`library-tab ${filter === "All" ? "active" : ""}`} onClick={() => { setFilter("All"); setSortBySize(false); }}><span className="library-tab-icon">▦</span><span className="library-tab-copy"><strong>All Media</strong><small>{items.length} assets</small></span></button>
