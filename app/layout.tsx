@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "MediaVault — Your Media, Organized Smarter",
   description: "A premium multimedia workspace to upload, discover, edit and organize your media with AI.",
+  icons: { icon: "/mediavault-logo.svg", shortcut: "/mediavault-logo.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
