@@ -1506,3 +1506,277 @@ html:not([data-theme="light"]) .search-all-results {
   background: rgba(128, 91, 205, 0.32);
   border-radius: 99px;
 }
+
+
+/* Unified premium workspace styling for every non-home page */
+.shell:not(.home-shell) {
+  width: min(100% - 48px, 1580px);
+  max-width: 1580px;
+  padding-top: 22px;
+}
+.shell:not(.home-shell) > .topbar {
+  min-height: 76px;
+  padding: 8px 4px 16px;
+  border-bottom: 1px solid var(--mv-line);
+  gap: 22px;
+}
+.shell:not(.home-shell) > .topbar > .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 245px;
+  text-decoration: none;
+}
+.shell:not(.home-shell) > .topbar > .brand .brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.shell:not(.home-shell) > .topbar nav {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.shell:not(.home-shell) > .topbar nav .nav-button {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--mv-line);
+  background: var(--mv-surface-soft);
+  color: var(--mv-ink);
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+}
+.shell:not(.home-shell) > .topbar nav .nav-button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(126,87,220,.42);
+  box-shadow: 0 8px 22px rgba(70,48,130,.10);
+}
+.shell:not(.home-shell) > .topbar nav .nav-button.active {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(115deg,#7954df,#5579df);
+  box-shadow: 0 8px 22px rgba(111,79,205,.24);
+}
+.shell:not(.home-shell) > .rule {
+  margin: 18px 0 28px;
+  background: var(--mv-line);
+}
+.shell:not(.home-shell) > .page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 220px;
+  margin-bottom: 26px;
+  padding: clamp(28px,4vw,48px);
+  border: 1px solid rgba(135,111,205,.19);
+  border-radius: 27px;
+  background:
+    radial-gradient(circle at 92% 110%,rgba(125,91,220,.20) 0 110px,transparent 111px),
+    radial-gradient(ellipse at 80% 0%,rgba(104,125,226,.13),transparent 46%),
+    linear-gradient(125deg,var(--mv-surface),var(--mv-surface-soft));
+  box-shadow: var(--mv-shadow),inset 0 1px rgba(255,255,255,.32);
+}
+.shell:not(.home-shell) > .page-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 280px;
+  height: 280px;
+  right: 2%;
+  bottom: -220px;
+  border: 1px solid rgba(132,100,225,.22);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(132,100,225,.035),0 0 0 48px rgba(132,100,225,.025);
+  pointer-events: none;
+}
+.shell:not(.home-shell) > .page-hero h1 {
+  max-width: 900px;
+  font-size: clamp(38px,5vw,62px);
+  letter-spacing: -2.8px;
+  line-height: 1.04;
+}
+.shell:not(.home-shell) > .page-hero p {
+  max-width: 760px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.shell:not(.home-shell) .library-switcher {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+  margin: 26px 0 20px;
+}
+.shell:not(.home-shell) .library-tab {
+  position: relative;
+  min-height: 112px;
+  padding: 20px 24px;
+  border-radius: 22px;
+  border: 1px solid var(--mv-line);
+  background: linear-gradient(135deg,var(--mv-surface),var(--mv-surface-soft));
+  box-shadow: var(--mv-shadow),inset 0 1px rgba(255,255,255,.22);
+}
+.shell:not(.home-shell) .library-tab.active {
+  border-color: rgba(132,99,225,.65);
+  background: linear-gradient(135deg,rgba(130,94,225,.18),var(--mv-surface));
+  box-shadow: 0 0 0 3px rgba(126,87,220,.08),var(--mv-shadow);
+}
+.shell:not(.home-shell) .toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 22px 0 26px;
+  padding: 12px;
+  border: 1px solid var(--mv-line);
+  border-radius: 18px;
+  background: var(--mv-surface-soft);
+  box-shadow: var(--mv-shadow);
+}
+.shell:not(.home-shell) .toolbar input {
+  min-height: 48px;
+  border-radius: 12px;
+}
+.shell:not(.home-shell) .library-heading,
+.shell:not(.home-shell) .mv-org-heading {
+  margin: 28px 0 16px;
+}
+.shell:not(.home-shell) .library-heading h2,
+.shell:not(.home-shell) .mv-org-heading h2 {
+  margin: 0 0 6px;
+  font-size: clamp(22px,2.2vw,29px);
+  font-weight: 800;
+  letter-spacing: -.8px;
+  color: var(--mv-ink);
+}
+.shell:not(.home-shell) .library-count,
+.shell:not(.home-shell) .mv-org-heading>span {
+  color: #8058d8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+.shell:not(.home-shell) .media-grid {
+  grid-template-columns: repeat(auto-fill,minmax(235px,1fr));
+  gap: 18px;
+}
+.shell:not(.home-shell) .media-card {
+  border-radius: 19px;
+  border-color: var(--mv-line);
+  background: var(--mv-surface);
+  box-shadow: var(--mv-shadow);
+  overflow: hidden;
+}
+.shell:not(.home-shell) .media-card .preview {
+  height: 220px;
+}
+.shell:not(.home-shell) .panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px,3vw,36px);
+  border: 1px solid var(--mv-line);
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(125,91,220,.10),transparent 34%),
+    linear-gradient(140deg,var(--mv-surface),var(--mv-surface-soft));
+  box-shadow: var(--mv-shadow),inset 0 1px rgba(255,255,255,.20);
+}
+.shell:not(.home-shell) .upload-panel { padding: 18px; }
+.shell:not(.home-shell) .premium-dropzone {
+  min-height: 310px;
+  border-radius: 21px;
+  border: 1.5px dashed rgba(132,99,225,.48);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(132,99,225,.12),transparent 58%),
+    linear-gradient(145deg,var(--mv-surface),var(--mv-surface-soft));
+}
+.shell:not(.home-shell) .premium-upload-icon {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 21px;
+  background: rgba(132,99,225,.14);
+  color: #8058df;
+  font-size: 34px;
+}
+.shell:not(.home-shell) .ai-search-panel h2 {
+  margin: 0 0 8px;
+  color: var(--mv-ink);
+  font-size: 19px;
+  font-weight: 800;
+}
+.shell:not(.home-shell) .ai-search-panel .search-row {
+  margin: 20px 0;
+}
+.shell:not(.home-shell) .ai-search-panel .search-row input {
+  min-height: 56px;
+  border-radius: 14px;
+}
+.shell:not(.home-shell) .visual-dropzone {
+  border-radius: 17px;
+  border-color: rgba(132,99,225,.42);
+  background: var(--mv-surface-soft);
+}
+.shell:not(.home-shell) .about {
+  line-height: 1.8;
+}
+.shell:not(.home-shell) .about h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+}
+.shell:not(.home-shell) .about h2:not(:first-child) {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--mv-line);
+}
+.shell:not(.home-shell) .about ul {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px 28px;
+  padding-left: 20px;
+}
+.shell:not(.home-shell) .notice {
+  border-radius: 14px;
+  backdrop-filter: blur(14px);
+}
+.mv-organize .mv-org-toolbar {
+  padding: 14px;
+  border: 1px solid var(--mv-line);
+  border-radius: 19px;
+  background: var(--mv-surface-soft);
+  box-shadow: var(--mv-shadow);
+}
+.mv-organize .mv-org-tabs button {
+  border-radius: 12px;
+}
+.mv-organize .mv-album-card,
+.mv-organize .mv-duplicate-group {
+  border-radius: 19px;
+  border-color: var(--mv-line);
+  box-shadow: var(--mv-shadow);
+}
+.mv-organize .mv-album-cover {
+  border-radius: 15px;
+}
+@media(max-width:850px) {
+  .shell:not(.home-shell) > .topbar { flex-wrap: wrap; }
+  .shell:not(.home-shell) > .topbar nav { order: 3; flex: 1 0 100%; }
+  .shell:not(.home-shell) .library-switcher { grid-template-columns: 1fr; }
+  .shell:not(.home-shell) .about ul { grid-template-columns: 1fr; }
+}
+@media(max-width:560px) {
+  .shell:not(.home-shell) { width: calc(100% - 28px); padding-top: 14px; }
+  .shell:not(.home-shell) > .topbar nav { justify-content: flex-start; gap: 7px; }
+  .shell:not(.home-shell) > .topbar nav .nav-button { min-height: 40px; padding: 0 13px; font-size: 11px; }
+  .shell:not(.home-shell) > .page-hero { min-height: 0; padding: 25px 22px; }
+  .shell:not(.home-shell) > .page-hero h1 { font-size: 36px; letter-spacing: -1.5px; }
+  .shell:not(.home-shell) .toolbar { align-items: stretch; flex-direction: column; }
+  .shell:not(.home-shell) .media-grid { grid-template-columns: 1fr; }
+}
