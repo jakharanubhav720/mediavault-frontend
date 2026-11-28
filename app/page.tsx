@@ -501,7 +501,7 @@ export default function Home() {
       </aside>
       <div className="workspace-page-content">
     {apiOk === false && <div className="notice error">Backend connection issue: {status || "Render API is not responding."}</div>}
-    {status && page !== "Home" && !(page === "AI Search" && status.includes("ranked by visual similarity")) && <div className={`notice ${status.toLowerCase().includes("failed") || status.toLowerCase().includes("can't") ? "error" : ""}`}>{status}</div>}
+    {status && page !== "Home" && !status.includes("ranked by visual similarity") && <div className={`notice ${status.toLowerCase().includes("failed") || status.toLowerCase().includes("can't") ? "error" : ""}`}>{status}</div>}
 
     {page === "Media Library" && <><Hero eyebrow="YOUR DIGITAL COLLECTION" title={<>Explore Your <span>Media.</span></>} text="Browse your saved photos and videos in separate, organized libraries."/>
       <div className="library-switcher" role="tablist" aria-label="Media library type">
