@@ -1439,3 +1439,70 @@ html:not([data-theme="light"]) .profile-avatar{background:linear-gradient(145deg
 .dashboard-search-wrap:focus-within .dashboard-search{border-color:rgba(126,87,220,.34);box-shadow:0 0 0 3px rgba(126,87,220,.08),0 12px 28px rgba(55,42,100,.06)}
 .notification-button[aria-expanded="true"],.profile-button[aria-expanded="true"]{background:rgba(130,92,220,.08);border-radius:13px}
 @media(prefers-reduced-motion:reduce){.search-suggestions,.header-popover{animation:none}}
+
+
+/* Refined translucent glass panels: blur the page behind without letting text bleed through */
+.search-suggestions,
+.header-popover {
+  background: rgba(250, 249, 255, 0.88) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  backdrop-filter: blur(28px) saturate(155%);
+  border: 1px solid rgba(132, 105, 205, 0.24);
+  box-shadow:
+    0 24px 65px rgba(35, 24, 65, 0.18),
+    0 4px 14px rgba(100, 75, 160, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  isolation: isolate;
+}
+.search-suggestions {
+  z-index: 180 !important;
+  max-height: min(68vh, 560px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 91, 205, 0.35) transparent;
+}
+.header-popover {
+  z-index: 190 !important;
+  max-height: min(68vh, 520px);
+  overflow-y: auto;
+}
+.search-suggestion,
+.activity-item,
+.profile-owner-card,
+.profile-popover button,
+.search-suggestions-heading,
+.search-no-results,
+.search-all-results,
+.popover-title-row,
+.profile-popover-name {
+  position: relative;
+  z-index: 1;
+}
+.search-suggestion { border-radius: 11px; }
+.search-suggestion:hover,
+.profile-popover button:hover {
+  background: rgba(126, 87, 220, 0.10);
+}
+.search-all-results {
+  background: rgba(250, 248, 255, 0.38);
+  backdrop-filter: blur(8px);
+}
+html:not([data-theme="light"]) .search-suggestions,
+html:not([data-theme="light"]) .header-popover {
+  background: rgba(25, 21, 39, 0.88) !important;
+  border-color: rgba(174, 150, 255, 0.23);
+  box-shadow:
+    0 24px 65px rgba(0, 0, 0, 0.48),
+    0 4px 14px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+html:not([data-theme="light"]) .search-all-results {
+  background: rgba(35, 29, 54, 0.45);
+}
+.search-suggestions::-webkit-scrollbar,
+.header-popover::-webkit-scrollbar { width: 6px; }
+.search-suggestions::-webkit-scrollbar-thumb,
+.header-popover::-webkit-scrollbar-thumb {
+  background: rgba(128, 91, 205, 0.32);
+  border-radius: 99px;
+}
