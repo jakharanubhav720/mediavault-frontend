@@ -1780,3 +1780,47 @@ html:not([data-theme="light"]) .search-all-results {
   .shell:not(.home-shell) .toolbar { align-items: stretch; flex-direction: column; }
   .shell:not(.home-shell) .media-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Persistent workspace navigation on every application tab */
+.workspace-layout {
+  display:grid;
+  grid-template-columns:245px minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+  padding-top:18px;
+}
+.workspace-sidebar {
+  position:sticky;
+  top:18px;
+  min-height:calc(100vh - 150px);
+  padding:22px 17px;
+}
+.workspace-page-content { min-width:0; }
+.workspace-page-content > .page-hero { margin-top:0; }
+.workspace-page-content > .panel { margin-bottom:22px; }
+.workspace-page-content > .library-switcher { margin-top:0; }
+.workspace-page-content .ai-search-results { margin-top:24px; }
+.workspace-sidebar .sidebar-link { min-height:48px; font-size:13px; border-radius:13px; }
+.workspace-sidebar .sidebar-brand { padding:4px 7px 28px; font-size:21px; }
+.workspace-sidebar .sidebar-brand img { width:42px;height:42px; }
+.workspace-sidebar .sidebar-label { padding:0 10px 8px; }
+.workspace-sidebar .sidebar-storage { margin-top:auto; }
+.mv-organize.workspace-layout { max-width:none; width:100%; padding-top:18px; }
+.mv-organize.workspace-layout > .workspace-sidebar { min-height:calc(100vh - 150px); }
+.mv-organize .workspace-page-content { min-width:0; }
+.mv-organize .workspace-page-content > .page-hero { margin-top:0; }
+@media(max-width:1050px) {
+  .workspace-layout { grid-template-columns:205px minmax(0,1fr);gap:17px; }
+}
+@media(max-width:850px) {
+  .workspace-layout { grid-template-columns:1fr;gap:16px; }
+  .workspace-sidebar { position:static;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:12px; }
+  .workspace-sidebar .sidebar-brand,.workspace-sidebar .sidebar-label,.workspace-sidebar .sidebar-spacer,.workspace-sidebar .sidebar-storage,.workspace-sidebar .sidebar-footer { display:none; }
+  .workspace-sidebar .sidebar-link { justify-content:center;min-height:58px;padding:6px 4px;flex-direction:column;gap:4px;font-size:10px; }
+}
+@media(max-width:560px) {
+  .workspace-layout { padding-top:10px; }
+  .workspace-sidebar { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .workspace-sidebar .sidebar-link { min-height:52px; }
+}
