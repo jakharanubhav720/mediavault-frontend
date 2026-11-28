@@ -1153,3 +1153,29 @@ html[data-theme="light"] .metric-storage .metric-icon {
   background: #fff0df !important;
   border-color: #ffe1bd !important;
 }
+
+
+/* Match the dashboard metric-card hover bubble animation in Light Mode */
+html[data-theme="light"] .metric::after {
+  background: rgba(126, 91, 220, .075);
+  box-shadow: 0 0 34px rgba(126, 91, 220, .09);
+  opacity: 1;
+  pointer-events: none;
+}
+html[data-theme="light"] .metric:hover::after {
+  transform: scale(1.45);
+  background: rgba(126, 91, 220, .13);
+  box-shadow: 0 0 42px rgba(126, 91, 220, .16);
+}
+html[data-theme="light"] .metric:hover {
+  transform: translateY(-6px);
+  border-color: rgba(126, 91, 220, .3);
+  box-shadow: 0 22px 48px rgba(72, 53, 130, .13);
+}
+html[data-theme="light"] .metric .metric-icon {
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease;
+}
+html[data-theme="light"] .metric:hover .metric-icon {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 8px 22px rgba(126, 91, 220, .13);
+}
