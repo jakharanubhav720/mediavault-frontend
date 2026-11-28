@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Layers3, Images, Clapperboard, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight } from "lucide-react";
+import { Layers3, Images, Clapperboard, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight, Info } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Media = {
@@ -414,6 +414,7 @@ export default function Home() {
         <button className="sidebar-link" onClick={() => navigateToPage("Upload Media")}><Upload size={18}/>Upload</button>
         <button className="sidebar-link" onClick={() => navigateToPage("AI Search")}><Search size={18}/>AI Search</button>
         <Link className="sidebar-link" href="/organize"><Database size={18}/>Organize</Link>
+        <button className="sidebar-link" onClick={() => navigateToPage("About")}><Info size={18}/>About</button>
         <div className="sidebar-spacer"/>
         <div className="sidebar-storage"><div className="storage-heading"><HardDrive size={17}/><strong>Storage Used</strong></div><strong className="storage-value">{(bytes / (1024 * 1024)).toFixed(2)} MB</strong><span>{items.length} files in your library</span></div>
         <div className="sidebar-footer"><span className={apiOk ? "status-dot online" : "status-dot"}/>{apiOk ? "Backend connected" : "Checking connection"}</div>
