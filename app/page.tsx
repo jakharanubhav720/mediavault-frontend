@@ -11,6 +11,8 @@ type Media = {
 const API = (process.env.NEXT_PUBLIC_MEDIAVAULT_API_URL || "https://mediavault-mpp4.onrender.com").replace(/\/$/, "");
 const pages = ["Home", "Media Library", "Upload Media", "AI Search", "About"] as const;
 type Page = typeof pages[number];
+type StoragePart = { bytes:number; count?:number };
+type StorageUsage = { photos:StoragePart; videos:StoragePart; database:StoragePart; backend:StoragePart; ai_models:StoragePart; backend_total_bytes:number; scope_note:string };
 
 export default function Home() {
   const [page, setPage] = useState<Page>("Home");
@@ -50,6 +52,11 @@ export default function Home() {
   const [items, setItems] = useState<Media[]>([]);
   const [status, setStatus] = useState("");
   const [apiOk, setApiOk] = useState<boolean | null>(null);
+  const [storageOpen, setStorageOpen] = useState(false);
+  const [storageLoading, setStorageLoading] = useState(false);
+  const [storageError, setStorageError] = useState("");
+  const [storageUsage, setStorageUsage] = useState<StorageUsage | null>(null);
+  const [frontendAssetBytes, setFrontendAssetBytes] = useState(0);
   const [search, setSearch] = useState("");
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
@@ -93,6 +100,37 @@ export default function Home() {
       setApiOk(false);
       setStatus(`Can't reach the backend (${e instanceof Error ? e.message : "connection error"}). Check the Render service and its CORS_ORIGINS setting.`);
     }
+  }
+  async function openStorageDetails() {
+    setStorageOpen(true);
+    setStorageLoading(true);
+    setStorageError("");
+    try {
+      const resources = performance.getEntriesByType("resource") as PerformanceResourceTiming[];
+      const measured = resources
+        .filter((entry) => {
+          try {
+            const url = new URL(entry.name);
+            return url.origin === window.location.origin && !url.pathname.startsWith("/uploads/") && !url.pathname.startsWith("/api/");
+          } catch { return false; }
+        })
+        .reduce((sum, entry) => sum + (entry.transferSize || entry.encodedBodySize || 0), 0);
+      setFrontendAssetBytes(measured);
+      const response = await fetch(`${API}/storage/usage`, { cache: "no-store" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || `Storage API returned ${response.status}`);
+      setStorageUsage(data as StorageUsage);
+    } catch (error) {
+      setStorageError(error instanceof Error ? error.message : "Could not load storage details.");
+    } finally {
+      setStorageLoading(false);
+    }
+  }
+  const formatStorage = (value:number) => {
+    if (!value) return "0 B";
+    const units = ["B", "KB", "MB", "GB", "TB"];
+    const index = Math.min(Math.floor(Math.log(value) / Math.log(1024)), units.length - 1);
+    return `${(value / Math.pow(1024, index)).toFixed(index === 0 ? 0 : 2)} ${units[index]}`;
   }
   useEffect(() => { void loadMedia(); }, []);
   useEffect(() => {
@@ -477,7 +515,7 @@ export default function Home() {
         <div className="actions"><button className="button primary" onClick={() => navigateToPage("Media Library")}>Explore Media →</button><button className="button secondary" onClick={() => navigateToPage("Upload Media")}>＋ Upload Your Files</button><button className="button secondary" onClick={() => navigateToPage("AI Search")}>✨ Try AI Search</button></div></div>
         <div className="hero-art-card"><img className="hero-brand-art" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><h2>MediaVault</h2><div className="eyebrow">STORE · DISCOVER · ORGANIZE</div></div></section>
       <section><h2 className="section-title">Dashboard Overview</h2><p className="section-sub">A live snapshot of your saved media collection.</p>
-        <div className="metrics"><Metric icon={<Layers3/>} tone="assets" label="Total Assets" value={items.length} note="View all uploaded files" onClick={() => { setFilter("All"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<Images/>} tone="images" label="Images" value={images} note="Browse your photos" onClick={() => { setFilter("Image"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<Clapperboard/>} tone="videos" label="Videos" value={videos} note="Browse your videos" onClick={() => { setFilter("Video"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<HardDrive/>} tone="storage" label="Storage Used" value={`${(bytes / (1024 * 1024)).toFixed(2)} MB`} note="View largest files first" onClick={() => { setFilter("All"); setSortBySize(true); setSearch(""); navigateToPage("Media Library"); }}/></div></section>
+        <div className="metrics"><Metric icon={<Layers3/>} tone="assets" label="Total Assets" value={items.length} note="View all uploaded files" onClick={() => { setFilter("All"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<Images/>} tone="images" label="Images" value={images} note="Browse your photos" onClick={() => { setFilter("Image"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<Clapperboard/>} tone="videos" label="Videos" value={videos} note="Browse your videos" onClick={() => { setFilter("Video"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<HardDrive/>} tone="storage" label="Storage Used" value={`${(bytes / (1024 * 1024)).toFixed(2)} MB`} note="View detailed storage breakdown" onClick={() => void openStorageDetails()}/></div></section>
       <section className="workspace-overview"><div className="workspace-actions"><h2 className="section-title">Your Workspace</h2><p className="section-sub">Quick actions to manage and discover your media.</p><div className="feature-grid"><Feature icon={<Search/>} tone="explore" title="Explore Your Media" text="Browse all your files" action="Open Library →" onClick={() => { setFilter("All"); navigateToPage("Media Library"); }}/><Feature icon={<Upload/>} tone="upload" title="Upload Center" text="Add images or videos" action="Upload Media →" onClick={() => navigateToPage("Upload Media")}/><Feature icon={<BrainCircuit/>} tone="ai" title="AI Search" text="Find media using text or visuals" action="Search with AI →" onClick={() => navigateToPage("AI Search")}/></div></div>
         <section className="recent-uploads"><div className="recent-heading"><div><h2>Recent Uploads</h2><p>Your latest added media files.</p></div><button className="recent-view-all" onClick={() => { setFilter("All"); setSortBySize(false); navigateToPage("Media Library"); }}>View All <ArrowUpRight size={16}/></button></div>
           {recentItems.length ? <div className="recent-grid">{recentItems.map((item) => <button className="recent-thumb" key={item.id} title={item.filename} onClick={() => { setFilter(item.media_type); navigateToPage("Media Library"); }} aria-label={`Open ${item.filename} in Media Library`}>{item.media_type === "Image" ? <img src={mediaUrl(item)} alt={item.filename}/> : <video src={mediaUrl(item)} muted preload="metadata"/>}{item.media_type === "Video" && <span className="recent-play">▶</span>}</button>)}</div> : <div className="recent-empty"><Images size={24}/><span>Your uploaded photos and videos will appear here.</span></div>}
@@ -582,6 +620,22 @@ export default function Home() {
             <div className="editor-actions"><button className="button secondary" onClick={resetEditor}>Reset edits</button><button className="button secondary" disabled={busy} onClick={() => void saveEditedImage(true)}>Download copy</button><button className="button primary" disabled={busy} onClick={() => void saveEditedImage(false)}>{busy ? "Saving…" : "Save as new photo"}</button></div>
           </div>
         </div>
+      </section>
+    </div>}
+    {storageOpen && <div className="storage-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setStorageOpen(false); }}>
+      <section className="storage-dialog" role="dialog" aria-modal="true" aria-labelledby="storage-dialog-title">
+        <header className="storage-dialog-header"><div><span className="eyebrow">STORAGE ANALYTICS</span><h2 id="storage-dialog-title">Storage breakdown</h2><p>Actual file sizes where the application has access.</p></div><button type="button" className="editor-close" aria-label="Close storage details" onClick={() => setStorageOpen(false)}>×</button></header>
+        {storageLoading && <div className="storage-loading">Measuring storage usage…</div>}
+        {storageError && <div className="notice error">{storageError}</div>}
+        {storageUsage && <><div className="storage-breakdown-grid">
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon photo">▧</span><span><strong>Stored photos</strong><small>{storageUsage.photos.count ?? 0} files</small></span><b>{formatStorage(storageUsage.photos.bytes)}</b></div>
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon video">▷</span><span><strong>Stored videos</strong><small>{storageUsage.videos.count ?? 0} files</small></span><b>{formatStorage(storageUsage.videos.bytes)}</b></div>
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon database">▤</span><span><strong>Database</strong><small>SQLite database and journal files</small></span><b>{formatStorage(storageUsage.database.bytes)}</b></div>
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon backend">⌘</span><span><strong>Backend source</strong><small>API code and configuration</small></span><b>{formatStorage(storageUsage.backend.bytes)}</b></div>
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon model">✧</span><span><strong>AI model cache</strong><small>Model files visible to the API host</small></span><b>{formatStorage(storageUsage.ai_models.bytes)}</b></div>
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon frontend">◫</span><span><strong>Frontend assets</strong><small>Loaded same-origin JS, CSS and assets · estimate</small></span><b>{formatStorage(frontendAssetBytes)}</b></div>
+        </div><div className="storage-total-row"><span>Backend measured total</span><strong>{formatStorage(storageUsage.backend_total_bytes)}</strong></div><p className="storage-scope-note">{storageUsage.scope_note} Frontend size is an estimate of assets loaded in this browser session, not the full source repository. Browser cache and serverless deployment packaging can affect measurements.</p></>}
+        <div className="storage-dialog-actions"><button className="button secondary" onClick={() => void openStorageDetails()} disabled={storageLoading}>Refresh measurements</button><button className="button primary" onClick={() => setStorageOpen(false)}>Done</button></div>
       </section>
     </div>}
     <footer className="footer"><img className="footer-logo" src="/mediavault-logo.svg" alt=""/> MediaVault · Multimedia Database Management System <span>Store · Discover · Organize</span></footer>
