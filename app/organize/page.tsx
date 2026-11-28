@@ -100,6 +100,6 @@ export default function OrganizePage() {
       <div className="notice">Nothing is deleted automatically. Review each group and remove only the copies you no longer need.</div>
       {!groups.length?<div className="empty">No duplicate groups found. Run “Scan duplicates” to analyze your saved images.</div>:groups.map((group,index)=><article className="mv-duplicate-group" key={index}><header><div><strong>{group.kind}</strong><p>{group.items.length} images · {group.distance===0?"Exact file match":`Visual hash distance: ${group.distance}/64`}</p></div><span>REVIEW</span></header><div className="media-grid">{group.items.map((item,i)=><article className="media-card" key={item.id}><img className="preview" src={mediaUrl(item)} alt={item.filename}/><div className="card-body"><strong>{item.filename}</strong><p>{i===0?"Suggested original to keep":"Possible duplicate"}</p><button className="button secondary small" onClick={()=>void removeItem(item)}>Remove this copy</button></div></article>)}</div></article>)}
     </section>}
-    <footer className="footer">◈ MediaVault · Store · Discover · Organize <a href="/">Back to library →</a></footer>
+    <footer className="footer"><img className="footer-logo" src="/mediavault-logo.svg" alt=""/> MediaVault · Store · Discover · Organize <a href="/">Back to library →</a></footer>
   </main>;
 }
