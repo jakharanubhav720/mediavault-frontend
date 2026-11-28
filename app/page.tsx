@@ -40,6 +40,7 @@ export default function Home() {
   const [apiOk, setApiOk] = useState<boolean | null>(null);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("Image");
+  const [sortBySize, setSortBySize] = useState(false);
   const [aiQuery, setAiQuery] = useState("");
   const [aiResults, setAiResults] = useState<Media[]>([]);
   const [searchResultType, setSearchResultType] = useState<"Image" | "Video">("Image");
@@ -81,11 +82,14 @@ export default function Home() {
   }
   useEffect(() => { void loadMedia(); }, []);
 
-  const filtered = useMemo(() => items.filter((item) => {
-    const matchesType = filter === "All" || item.media_type === filter;
-    const q = search.toLowerCase();
-    return matchesType && (!q || `${item.filename} ${item.description || ""}`.toLowerCase().includes(q));
-  }), [items, search, filter]);
+  const filtered = useMemo(() => {
+    const result = items.filter((item) => {
+      const matchesType = filter === "All" || item.media_type === filter;
+      const q = search.toLowerCase();
+      return matchesType && (!q || `${item.filename} ${item.description || ""}`.toLowerCase().includes(q));
+    });
+    return sortBySize ? result.sort((a, b) => (b.size_bytes || 0) - (a.size_bytes || 0)) : result;
+  }, [items, search, filter, sortBySize]);
   const images = items.filter((x) => x.media_type === "Image").length;
   const videos = items.filter((x) => x.media_type === "Video").length;
   const bytes = items.reduce((n, x) => n + (x.size_bytes || 0), 0);
@@ -399,21 +403,22 @@ export default function Home() {
         <div className="actions"><button className="button primary" onClick={() => setPage("Media Library")}>Explore Media →</button><button className="button secondary" onClick={() => setPage("Upload Media")}>＋ Upload Your Files</button><button className="button secondary" onClick={() => setPage("AI Search")}>✨ Try AI Search</button></div></div>
         <div className="hero-art-card"><img className="hero-brand-art" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><h2>MediaVault</h2><div className="eyebrow">STORE · DISCOVER · ORGANIZE</div></div></section>
       <section><h2 className="section-title">Dashboard Overview</h2><p className="section-sub">A live snapshot of your saved media collection.</p>
-        <div className="metrics"><Metric icon={<Layers3/>} tone="assets" label="Total Assets" value={items.length} note="Files in database"/><Metric icon={<Images/>} tone="images" label="Images" value={images} note="Image assets"/><Metric icon={<Clapperboard/>} tone="videos" label="Videos" value={videos} note="Video assets"/><Metric icon={<HardDrive/>} tone="storage" label="Storage Used" value={`${(bytes / (1024 * 1024)).toFixed(2)} MB`} note="Uploaded file size"/></div></section>
+        <div className="metrics"><Metric icon={<Layers3/>} tone="assets" label="Total Assets" value={items.length} note="View all uploaded files" onClick={() => { setFilter("All"); setSortBySize(false); setSearch(""); setPage("Media Library"); }}/><Metric icon={<Images/>} tone="images" label="Images" value={images} note="Browse your photos" onClick={() => { setFilter("Image"); setSortBySize(false); setSearch(""); setPage("Media Library"); }}/><Metric icon={<Clapperboard/>} tone="videos" label="Videos" value={videos} note="Browse your videos" onClick={() => { setFilter("Video"); setSortBySize(false); setSearch(""); setPage("Media Library"); }}/><Metric icon={<HardDrive/>} tone="storage" label="Storage Used" value={`${(bytes / (1024 * 1024)).toFixed(2)} MB`} note="View largest files first" onClick={() => { setFilter("All"); setSortBySize(true); setSearch(""); setPage("Media Library"); }}/></div></section>
       <section><h2 className="section-title">Your Workspace</h2><div className="feature-grid"><Feature icon="🔎" title="Explore Your Media" text="Search filenames, inspect AI descriptions and filter by media type." action="Open Library →" onClick={() => setPage("Media Library")}/><Feature icon="📤" title="Upload Center" text="Save images and videos to disk storage with SQLite metadata." action="Upload Media →" onClick={() => setPage("Upload Media")}/><Feature icon="🧠" title="AI Visual Search" text="Find media by description or visual similarity." action="Search with AI →" onClick={() => setPage("AI Search")}/></div></section>
     </>}
 
     {page === "Media Library" && <><Hero eyebrow="YOUR DIGITAL COLLECTION" title={<>Explore Your <span>Media.</span></>} text="Browse your saved photos and videos in separate, organized libraries."/>
       <div className="library-switcher" role="tablist" aria-label="Media library type">
-        <button type="button" role="tab" aria-selected={filter === "Image"} className={`library-tab ${filter === "Image" ? "active" : ""}`} onClick={() => setFilter("Image")}>
+        <button type="button" role="tab" aria-selected={filter === "All"} className={`library-tab ${filter === "All" ? "active" : ""}`} onClick={() => { setFilter("All"); setSortBySize(false); }}><span className="library-tab-icon">▦</span><span className="library-tab-copy"><strong>All Media</strong><small>{items.length} assets</small></span></button>
+        <button type="button" role="tab" aria-selected={filter === "Image"} className={`library-tab ${filter === "Image" ? "active" : ""}`} onClick={() => { setFilter("Image"); setSortBySize(false); }}>
           <span className="library-tab-icon">▧</span><span className="library-tab-copy"><strong>Photo Library</strong><small><span className="library-tab-count">{images}</span> {images === 1 ? "photo" : "photos"}</small></span>
         </button>
-        <button type="button" role="tab" aria-selected={filter === "Video"} className={`library-tab ${filter === "Video" ? "active" : ""}`} onClick={() => setFilter("Video")}>
+        <button type="button" role="tab" aria-selected={filter === "Video"} className={`library-tab ${filter === "Video" ? "active" : ""}`} onClick={() => { setFilter("Video"); setSortBySize(false); }}>
           <span className="library-tab-icon">▷</span><span className="library-tab-copy"><strong>Video Library</strong><small><span className="library-tab-count">{videos}</span> {videos === 1 ? "video" : "videos"}</small></span>
         </button>
       </div>
-      <div className="toolbar"><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={filter === "Video" ? "Search video filename or description…" : "Search photo filename or description…"}/><button className="button secondary" onClick={() => void loadMedia()}>Refresh</button></div>
-      <div className="library-heading"><div><h2>{filter === "Video" ? "Your Videos" : "Your Photos"}</h2><p className="section-sub">{filtered.length} {filter === "Video" ? "video" : "photo"} asset(s)</p></div><span className="library-count">{filter === "Video" ? "VIDEO COLLECTION" : "PHOTO COLLECTION"}</span></div>
+      <div className="toolbar"><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={filter === "Video" ? "Search video filename or description…" : filter === "All" ? "Search all media…" : "Search photo filename or description…"}/><button className="button secondary" onClick={() => void loadMedia()}>Refresh</button></div>
+      <div className="library-heading"><div><h2>{filter === "Video" ? "Your Videos" : filter === "All" ? "All Your Media" : "Your Photos"}</h2><p className="section-sub">{filtered.length} {filter === "Video" ? "video" : filter === "All" ? "media" : "photo"} asset(s){sortBySize ? " · Largest files first" : ""}</p></div><span className="library-count">{filter === "Video" ? "VIDEO COLLECTION" : filter === "All" ? "ALL MEDIA" : "PHOTO COLLECTION"}</span></div>
       {cards(filtered)}
     </>}
 
@@ -484,6 +489,6 @@ export default function Home() {
     <footer className="footer"><img className="footer-logo" src="/mediavault-logo.svg" alt=""/> MediaVault · Multimedia Database Management System <span>Store · Discover · Organize</span></footer>
   </main>;
 }
-function Metric({icon,tone,label,value,note}:{icon:React.ReactNode;tone:"assets"|"images"|"videos"|"storage";label:string;value:string|number;note:string}) { return <div className={`metric metric-${tone}`}><div className="metric-icon">{icon}</div><div className="metric-label">{label}</div><div className="metric-number">{value}</div><div className="metric-note">{note}</div></div>; }
+function Metric({icon,tone,label,value,note,onClick}:{icon:React.ReactNode;tone:"assets"|"images"|"videos"|"storage";label:string;value:string|number;note:string;onClick:()=>void}) { return <button type="button" className={`metric metric-${tone}`} onClick={onClick} aria-label={`${label}: ${value}. ${note}`}><span className="metric-icon">{icon}</span><span className="metric-label">{label}</span><span className="metric-number">{value}</span><span className="metric-note">{note}</span></button>; }
 function Feature({icon,title,text,action,onClick}:{icon:string;title:string;text:string;action:string;onClick:()=>void}) { return <div className="feature-card"><div className="feature-icon">{icon}</div><div className="feature-name">{title}</div><p>{text}</p><button className="button secondary small" onClick={onClick}>{action}</button></div>; }
 function Hero({eyebrow,title,text}:{eyebrow:string;title:React.ReactNode;text:string}) { return <section className="page-hero"><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{text}</p></section>; }
