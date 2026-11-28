@@ -87,7 +87,10 @@ export default function OrganizePage() {
     await Promise.all([loadAlbums(),loadDuplicates()]);
   }
 
-  return <main className="shell mv-organize workspace-layout">
+  return <main className="shell mv-organize">
+    <header className="topbar"><Link className="brand" href="/" prefetch><img className="brand-logo" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><span className="brand-copy"><span className="brand-title">Media<span>Vault</span></span><span className="brand-caption">SMART ORGANIZATION</span></span></Link><nav><Link className="nav-button" href="/" prefetch>Home</Link><Link className="nav-button active" href="/organize" prefetch>Organize</Link></nav><button type="button" className="theme-toggle" onClick={cycleTheme} aria-label="Change appearance" title={themeMode+" theme"}><span aria-hidden="true">{themeMode==="system"?"◐":themeMode==="light"?"☀":"☾"}</span><span className="theme-toggle-label">{themeMode==="system"?"Auto":themeMode==="light"?"Light":"Dark"}</span></button></header>
+    <div className="rule"/>
+    <div className="workspace-layout">
     <aside className="dashboard-sidebar workspace-sidebar">
       <Link className="sidebar-brand" href="/"><img src="/mediavault-logo.svg" alt=""/><span>Media<span>Vault</span></span></Link>
       <div className="sidebar-label">WORKSPACE</div>
@@ -101,8 +104,7 @@ export default function OrganizePage() {
       <div className="sidebar-storage"><div className="storage-heading"><HardDrive size={17}/><strong>Smart organization</strong></div><span>AI albums and duplicate review</span></div>
     </aside>
     <div className="workspace-page-content">
-    <header className="topbar"><Link className="brand" href="/" prefetch><img className="brand-logo" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><span className="brand-copy"><span className="brand-title">Media<span>Vault</span></span><span className="brand-caption">SMART ORGANIZATION</span></span></Link><nav><Link className="nav-button" href="/" prefetch>Home</Link><Link className="nav-button active" href="/organize" prefetch>Organize</Link></nav><button type="button" className="theme-toggle" onClick={cycleTheme} aria-label="Change appearance" title={themeMode+" theme"}><span aria-hidden="true">{themeMode==="system"?"◐":themeMode==="light"?"☀":"☾"}</span><span className="theme-toggle-label">{themeMode==="system"?"Auto":themeMode==="light"?"Light":"Dark"}</span></button></header>
-    <div className="rule"/>
+
     <section className="page-hero"><div className="eyebrow">AI-POWERED ORGANIZATION</div><h1>Your memories,<br/><span>beautifully sorted.</span></h1><p>MediaVault uses local SigLIP 2 tags and image fingerprints to organize your library. Review duplicate groups before removing anything.</p></section>
     {status&&<div className="notice">{status}</div>}
     <div className="mv-org-toolbar"><div className="mv-org-tabs"><button className={tab==="albums"?"selected":""} onClick={()=>setTab("albums")}>✦ Smart Albums</button><button className={tab==="duplicates"?"selected":""} onClick={()=>setTab("duplicates")}>⧉ Duplicate Finder</button></div><div className="mv-org-actions"><button className="button secondary" disabled={busy} onClick={()=>void reindexTags()}>{busy?"Working…":"Refresh AI tags"}</button><button className="button primary" disabled={busy} onClick={()=>void scanDuplicates()}>{busy?"Scanning…":"Scan duplicates"}</button></div></div>
@@ -115,6 +117,7 @@ export default function OrganizePage() {
       {!groups.length?<div className="empty">No duplicate groups found. Run “Scan duplicates” to analyze your saved images.</div>:groups.map((group,index)=><article className="mv-duplicate-group" key={index}><header><div><strong>{group.kind}</strong><p>{group.items.length} images · {group.distance===0?"Exact file match":`Visual hash distance: ${group.distance}/64`}</p></div><span>REVIEW</span></header><div className="media-grid">{group.items.map((item,i)=><article className="media-card" key={item.id}><img className="preview" src={mediaUrl(item)} alt={item.filename}/><div className="card-body"><strong>{item.filename}</strong><p>{i===0?"Suggested original to keep":"Possible duplicate"}</p><button className="button secondary small" onClick={()=>void removeItem(item)}>Remove this copy</button></div></article>)}</div></article>)}
     </section>}
     <footer className="footer"><img className="footer-logo" src="/mediavault-logo.svg" alt=""/> MediaVault · Store · Discover · Organize <a href="/">Back to library →</a></footer>
+    </div>
     </div>
   </main>;
 }
