@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Layers3, Images, Clapperboard, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight, Info } from "lucide-react";
+import { Layers3, Images, Clapperboard, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight, Info, Bell, ChevronDown } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Media = {
@@ -20,6 +20,8 @@ export default function Home() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   const [themeMode, setThemeMode] = useState<"system" | "light" | "dark">("system");
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   useEffect(() => {
     const saved = window.localStorage.getItem("mediavault-theme");
     if (saved === "light" || saved === "dark" || saved === "system") setThemeMode(saved);
@@ -397,10 +399,18 @@ export default function Home() {
   }
 
   return <main className={`shell ${page === "Home" ? "home-shell" : ""}`}>
-    <header className={`topbar ${page === "Home" ? "dashboard-topbar" : ""}`}>{page !== "Home" && <div className="brand"><img className="brand-logo" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><div className="brand-copy"><div className="brand-title">Media<span>Vault</span></div><div className="brand-caption">MULTIMEDIA DATABASE SYSTEM</div></div></div>}
-      {page === "Home" ? <form className="dashboard-search" onSubmit={(event) => { event.preventDefault(); setFilter("All"); setSortBySize(false); navigateToPage("Media Library"); }}><Search size={18}/><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search your media, collections, or tags…"/><span>⌘ K</span></form> : <nav aria-label="Main navigation">{pages.map((p) => <button key={p} onClick={() => { navigateToPage(p); setStatus(""); }} className={`nav-button ${page === p ? "active" : ""}`}>{p}</button>)}<Link className="nav-button organize-nav" href="/organize" prefetch>✨ Organize</Link></nav>}
-      <div className="topbar-actions">{page === "Home" && <span className="workspace-status"><span className={apiOk ? "status-dot online" : "status-dot"}></span>{apiOk ? "Workspace synced" : "Connecting…"}</span>}<button type="button" className="theme-toggle" onClick={cycleTheme} aria-label={`Change appearance. Current setting: ${themeLabel}`} title={themeLabel}><span aria-hidden="true">{themeIcon}</span><span className="theme-toggle-label">{themeMode === "system" ? "Auto" : themeMode === "light" ? "Light" : "Dark"}</span></button></div>
-    </header>
+    <header className={`topbar ${page === "Home" ? "dashboard-topbar" : ""}`}>{page === "Home" ? <>
+      <div className="brand dashboard-brand"><img className="brand-logo" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><div className="brand-copy"><div className="brand-title">Media<span>Vault</span></div></div></div>
+      <form className="dashboard-search" onSubmit={(event) => { event.preventDefault(); setFilter("All"); setSortBySize(false); navigateToPage("Media Library"); }}><Search size={18}/><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search your media, collections, or tags…"/><span>⌘ K</span></form>
+      <div className="dashboard-account">
+        <div className="notification-wrap"><button type="button" className="notification-button" aria-label="Notifications" onClick={() => { setNotificationsOpen(open => !open); setProfileOpen(false); }}><Bell size={20}/><i/></button>{notificationsOpen && <div className="header-popover notification-popover"><strong>Notifications</strong><p>You're all caught up!</p></div>}</div>
+        <div className="profile-wrap"><button type="button" className="profile-button" aria-expanded={profileOpen} onClick={() => { setProfileOpen(open => !open); setNotificationsOpen(false); }}><span className="profile-avatar">A</span><strong>Anubhav</strong><ChevronDown size={16}/></button>{profileOpen && <div className="header-popover profile-popover"><div className="profile-popover-name">Anubhav</div><button type="button" onClick={cycleTheme}><span>{themeIcon}</span> Appearance: {themeMode === "system" ? "Auto" : themeMode === "light" ? "Light" : "Dark"}</button><button type="button" onClick={() => { setProfileOpen(false); navigateToPage("About"); }}>About MediaVault</button></div>}</div>
+      </div>
+    </> : <>
+      <div className="brand"><img className="brand-logo" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><div className="brand-copy"><div className="brand-title">Media<span>Vault</span></div><div className="brand-caption">MULTIMEDIA DATABASE SYSTEM</div></div></div>
+      <nav aria-label="Main navigation">{pages.map((p) => <button key={p} onClick={() => { navigateToPage(p); setStatus(""); }} className={`nav-button ${page === p ? "active" : ""}`}>{p}</button>)}<Link className="nav-button organize-nav" href="/organize" prefetch>✨ Organize</Link></nav>
+      <button type="button" className="theme-toggle" onClick={cycleTheme} aria-label={`Change appearance. Current setting: ${themeLabel}`} title={themeLabel}><span aria-hidden="true">{themeIcon}</span><span className="theme-toggle-label">{themeMode === "system" ? "Auto" : themeMode === "light" ? "Light" : "Dark"}</span></button>
+    </>}</header>
     {page !== "Home" && <div className="rule" />}
     {apiOk === false && <div className="notice error">Backend connection issue: {status || "Render API is not responding."}</div>}
     {status && page !== "Home" && <div className={`notice ${status.toLowerCase().includes("failed") || status.toLowerCase().includes("can't") ? "error" : ""}`}>{status}</div>}
