@@ -624,12 +624,12 @@ export default function Home() {
     </div>}
     {storageOpen && <div className="storage-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setStorageOpen(false); }}>
       <section className="storage-dialog" role="dialog" aria-modal="true" aria-labelledby="storage-dialog-title">
-        <header className="storage-dialog-header"><div><span className="eyebrow">STORAGE ANALYTICS</span><h2 id="storage-dialog-title">Storage breakdown</h2><p>Actual file sizes where the application has access.</p></div><button type="button" className="editor-close" aria-label="Close storage details" onClick={() => setStorageOpen(false)}>×</button></header>
+        <header className="storage-dialog-header"><div><span className="eyebrow">STORAGE ANALYTICS</span><h2 id="storage-dialog-title">Storage breakdown</h2><p>Disk usage and indexed library counts are shown separately.</p></div><button type="button" className="editor-close" aria-label="Close storage details" onClick={() => setStorageOpen(false)}>×</button></header>
         {storageLoading && <div className="storage-loading">Measuring storage usage…</div>}
         {storageError && <div className="notice error">{storageError}</div>}
         {storageUsage && <><div className="storage-breakdown-grid">
-          <div className="storage-breakdown-item"><span className="storage-breakdown-icon photo">▧</span><span><strong>Stored photos</strong><small>{storageUsage.photos.count ?? 0} files</small></span><b>{formatStorage(storageUsage.photos.bytes)}</b></div>
-          <div className="storage-breakdown-item"><span className="storage-breakdown-icon video">▷</span><span><strong>Stored videos</strong><small>{storageUsage.videos.count ?? 0} files</small></span><b>{formatStorage(storageUsage.videos.bytes)}</b></div>
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon photo">▧</span><span><strong>Stored photos</strong><small>{storageUsage.photos.count ?? 0} on disk · {images} in library</small></span><b>{formatStorage(storageUsage.photos.bytes)}</b></div>
+          <div className="storage-breakdown-item"><span className="storage-breakdown-icon video">▷</span><span><strong>Stored videos</strong><small>{storageUsage.videos.count ?? 0} on disk · {videos} in library</small></span><b>{formatStorage(storageUsage.videos.bytes)}</b></div>
           <div className="storage-breakdown-item"><span className="storage-breakdown-icon database">▤</span><span><strong>Database</strong><small>SQLite database and journal files</small></span><b>{formatStorage(storageUsage.database.bytes)}</b></div>
           <div className="storage-breakdown-item"><span className="storage-breakdown-icon backend">⌘</span><span><strong>Backend source</strong><small>API code and configuration</small></span><b>{formatStorage(storageUsage.backend.bytes)}</b></div>
           <div className="storage-breakdown-item"><span className="storage-breakdown-icon model">✧</span><span><strong>AI model cache</strong><small>Model files visible to the API host</small></span><b>{formatStorage(storageUsage.ai_models.bytes)}</b></div>
