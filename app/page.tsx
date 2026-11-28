@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Layers3, Images, Clapperboard, HardDrive, Search, Upload, BrainCircuit } from "lucide-react";
+import { Layers3, Images, Clapperboard, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Media = {
@@ -98,6 +98,7 @@ export default function Home() {
   const images = items.filter((x) => x.media_type === "Image").length;
   const videos = items.filter((x) => x.media_type === "Video").length;
   const bytes = items.reduce((n, x) => n + (x.size_bytes || 0), 0);
+  const recentItems = items.slice(0, 4);
   const photoSearchResults = aiResults.filter((item) => item.media_type === "Image");
   const videoSearchResults = aiResults.filter((item) => item.media_type === "Video");
   const mediaUrl = (item: Media) => item.url?.startsWith("http") ? item.url : `${API}${item.url || ""}`;
@@ -395,23 +396,41 @@ export default function Home() {
     </article>)}</div>;
   }
 
-  return <main className="shell">
-    <header className="topbar"><div className="brand"><img className="brand-logo" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><div className="brand-copy"><div className="brand-title">Media<span>Vault</span></div><div className="brand-caption">MULTIMEDIA DATABASE SYSTEM</div></div></div>
-      <nav aria-label="Main navigation">{pages.map((p) => <button key={p} onClick={() => { navigateToPage(p); setStatus(""); }} className={`nav-button ${page === p ? "active" : ""}`}>{p}</button>)}<Link className="nav-button organize-nav" href="/organize" prefetch>✨ Organize</Link></nav><button type="button" className="theme-toggle" onClick={cycleTheme} aria-label={`Change appearance. Current setting: ${themeLabel}`} title={themeLabel}><span aria-hidden="true">{themeIcon}</span><span className="theme-toggle-label">{themeMode === "system" ? "Auto" : themeMode === "light" ? "Light" : "Dark"}</span></button>
+  return <main className={`shell ${page === "Home" ? "home-shell" : ""}`}>
+    <header className={`topbar ${page === "Home" ? "dashboard-topbar" : ""}`}>{page !== "Home" && <div className="brand"><img className="brand-logo" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><div className="brand-copy"><div className="brand-title">Media<span>Vault</span></div><div className="brand-caption">MULTIMEDIA DATABASE SYSTEM</div></div></div>}
+      {page === "Home" ? <form className="dashboard-search" onSubmit={(event) => { event.preventDefault(); setFilter("All"); setSortBySize(false); navigateToPage("Media Library"); }}><Search size={18}/><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search your media, collections, or tags…"/><span>⌘ K</span></form> : <nav aria-label="Main navigation">{pages.map((p) => <button key={p} onClick={() => { navigateToPage(p); setStatus(""); }} className={`nav-button ${page === p ? "active" : ""}`}>{p}</button>)}<Link className="nav-button organize-nav" href="/organize" prefetch>✨ Organize</Link></nav>}
+      <div className="topbar-actions">{page === "Home" && <span className="workspace-status"><span className={apiOk ? "status-dot online" : "status-dot"}></span>{apiOk ? "Workspace synced" : "Connecting…"}</span>}<button type="button" className="theme-toggle" onClick={cycleTheme} aria-label={`Change appearance. Current setting: ${themeLabel}`} title={themeLabel}><span aria-hidden="true">{themeIcon}</span><span className="theme-toggle-label">{themeMode === "system" ? "Auto" : themeMode === "light" ? "Light" : "Dark"}</span></button></div>
     </header>
-    <div className="rule" />
+    {page !== "Home" && <div className="rule" />}
     {apiOk === false && <div className="notice error">Backend connection issue: {status || "Render API is not responding."}</div>}
     {status && page !== "Home" && <div className={`notice ${status.toLowerCase().includes("failed") || status.toLowerCase().includes("can't") ? "error" : ""}`}>{status}</div>}
 
-    {page === "Home" && <>
+    {page === "Home" && <div className="home-dashboard-layout">
+      <aside className="dashboard-sidebar">
+        <div className="sidebar-brand"><img src="/mediavault-logo.svg" alt=""/><span>Media<span>Vault</span></span></div>
+        <div className="sidebar-label">WORKSPACE</div>
+        <button className="sidebar-link active" onClick={() => window.scrollTo({top:0,behavior:"smooth"})}><HomeIcon size={18}/>Home</button>
+        <button className="sidebar-link" onClick={() => { setFilter("All"); setSortBySize(false); navigateToPage("Media Library"); }}><FolderOpen size={18}/>My Media</button>
+        <button className="sidebar-link" onClick={() => navigateToPage("Upload Media")}><Upload size={18}/>Upload</button>
+        <button className="sidebar-link" onClick={() => navigateToPage("AI Search")}><Search size={18}/>AI Search</button>
+        <Link className="sidebar-link" href="/organize"><Database size={18}/>Organize</Link>
+        <div className="sidebar-spacer"/>
+        <div className="sidebar-storage"><div className="storage-heading"><HardDrive size={17}/><strong>Storage Used</strong></div><strong className="storage-value">{(bytes / (1024 * 1024)).toFixed(2)} MB</strong><span>{items.length} files in your library</span></div>
+        <div className="sidebar-footer"><span className={apiOk ? "status-dot online" : "status-dot"}/>{apiOk ? "Backend connected" : "Checking connection"}</div>
+      </aside>
+      <div className="dashboard-main">
       <section className="home-hero"><div className="hero-copy"><div className="eyebrow">YOUR DIGITAL ASSET HUB</div><h1>Your Media.<br/><span>Organized Smarter.</span></h1><p>Upload, discover, preview and organize images and videos in a persistent multimedia workspace powered by SQLite and AI search.</p>
         <div className="actions"><button className="button primary" onClick={() => navigateToPage("Media Library")}>Explore Media →</button><button className="button secondary" onClick={() => navigateToPage("Upload Media")}>＋ Upload Your Files</button><button className="button secondary" onClick={() => navigateToPage("AI Search")}>✨ Try AI Search</button></div></div>
         <div className="hero-art-card"><img className="hero-brand-art" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><h2>MediaVault</h2><div className="eyebrow">STORE · DISCOVER · ORGANIZE</div></div></section>
       <section><h2 className="section-title">Dashboard Overview</h2><p className="section-sub">A live snapshot of your saved media collection.</p>
         <div className="metrics"><Metric icon={<Layers3/>} tone="assets" label="Total Assets" value={items.length} note="View all uploaded files" onClick={() => { setFilter("All"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<Images/>} tone="images" label="Images" value={images} note="Browse your photos" onClick={() => { setFilter("Image"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<Clapperboard/>} tone="videos" label="Videos" value={videos} note="Browse your videos" onClick={() => { setFilter("Video"); setSortBySize(false); setSearch(""); navigateToPage("Media Library"); }}/><Metric icon={<HardDrive/>} tone="storage" label="Storage Used" value={`${(bytes / (1024 * 1024)).toFixed(2)} MB`} note="View largest files first" onClick={() => { setFilter("All"); setSortBySize(true); setSearch(""); navigateToPage("Media Library"); }}/></div></section>
-      <section><h2 className="section-title">Your Workspace</h2><div className="feature-grid"><Feature icon={<Search/>} tone="explore" title="Explore Your Media" text="Search filenames, inspect AI descriptions and filter by media type." action="Open Library →" onClick={() => navigateToPage("Media Library")}/><Feature icon={<Upload/>} tone="upload" title="Upload Center" text="Save images and videos to disk storage with SQLite metadata." action="Upload Media →" onClick={() => navigateToPage("Upload Media")}/><Feature icon={<BrainCircuit/>} tone="ai" title="AI Visual Search" text="Find media by description or visual similarity." action="Search with AI →" onClick={() => navigateToPage("AI Search")}/></div></section>
-    </>}
-
+      <section className="workspace-overview"><div className="workspace-actions"><h2 className="section-title">Your Workspace</h2><p className="section-sub">Quick actions to manage and discover your media.</p><div className="feature-grid"><Feature icon={<Search/>} tone="explore" title="Explore Your Media" text="Browse all your files" action="Open Library →" onClick={() => { setFilter("All"); navigateToPage("Media Library"); }}/><Feature icon={<Upload/>} tone="upload" title="Upload Center" text="Add images or videos" action="Upload Media →" onClick={() => navigateToPage("Upload Media")}/><Feature icon={<BrainCircuit/>} tone="ai" title="AI Search" text="Find media using text or visuals" action="Search with AI →" onClick={() => navigateToPage("AI Search")}/></div></div>
+        <section className="recent-uploads"><div className="recent-heading"><div><h2>Recent Uploads</h2><p>Your latest added media files.</p></div><button className="recent-view-all" onClick={() => { setFilter("All"); setSortBySize(false); navigateToPage("Media Library"); }}>View All <ArrowUpRight size={16}/></button></div>
+          {recentItems.length ? <div className="recent-grid">{recentItems.map((item) => <button className="recent-thumb" key={item.id} title={item.filename} onClick={() => { setFilter(item.media_type); navigateToPage("Media Library"); }} aria-label={`Open ${item.filename} in Media Library`}>{item.media_type === "Image" ? <img src={mediaUrl(item)} alt={item.filename}/> : <video src={mediaUrl(item)} muted preload="metadata"/>}{item.media_type === "Video" && <span className="recent-play">▶</span>}</button>)}</div> : <div className="recent-empty"><Images size={24}/><span>Your uploaded photos and videos will appear here.</span></div>}
+        </section>
+      </section>
+      </div>
+    </div>}
     {page === "Media Library" && <><Hero eyebrow="YOUR DIGITAL COLLECTION" title={<>Explore Your <span>Media.</span></>} text="Browse your saved photos and videos in separate, organized libraries."/>
       <div className="library-switcher" role="tablist" aria-label="Media library type">
         <button type="button" role="tab" aria-selected={filter === "All"} className={`library-tab ${filter === "All" ? "active" : ""}`} onClick={() => { setFilter("All"); setSortBySize(false); }}><span className="library-tab-icon">▦</span><span className="library-tab-copy"><strong>All Media</strong><small>{items.length} assets</small></span></button>
