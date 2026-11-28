@@ -46,6 +46,8 @@ export default function Home() {
   const [status, setStatus] = useState("");
   const [apiOk, setApiOk] = useState<boolean | null>(null);
   const [search, setSearch] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
   const [filter, setFilter] = useState("Image");
   const [sortBySize, setSortBySize] = useState(false);
   const [aiQuery, setAiQuery] = useState("");
@@ -88,6 +90,18 @@ export default function Home() {
     }
   }
   useEffect(() => { void loadMedia(); }, []);
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPage("Home");
+        window.setTimeout(() => searchInputRef.current?.focus(), 0);
+      }
+      if (event.key === "Escape") setSearchOpen(false);
+    };
+    window.addEventListener("keydown", handleShortcut);
+    return () => window.removeEventListener("keydown", handleShortcut);
+  }, []);
 
   const filtered = useMemo(() => {
     const result = items.filter((item) => {
@@ -97,6 +111,11 @@ export default function Home() {
     });
     return sortBySize ? result.sort((a, b) => (b.size_bytes || 0) - (a.size_bytes || 0)) : result;
   }, [items, search, filter, sortBySize]);
+  const searchMatches = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return items.slice(0, 4);
+    return items.filter((item) => `${item.filename} ${item.description || ""} ${item.media_type}`.toLowerCase().includes(q)).slice(0, 6);
+  }, [items, search]);
   const images = items.filter((x) => x.media_type === "Image").length;
   const videos = items.filter((x) => x.media_type === "Video").length;
   const bytes = items.reduce((n, x) => n + (x.size_bytes || 0), 0);
@@ -401,7 +420,14 @@ export default function Home() {
   return <main className={`shell ${page === "Home" ? "home-shell" : ""}`}>
     <header className={`topbar ${page === "Home" ? "dashboard-topbar" : ""}`}>{page === "Home" ? <>
       <div className="brand dashboard-brand"><img className="brand-logo" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><div className="brand-copy"><div className="brand-title">Media<span>Vault</span></div></div></div>
-      <form className="dashboard-search" onSubmit={(event) => { event.preventDefault(); setFilter("All"); setSortBySize(false); navigateToPage("Media Library"); }}><Search size={18}/><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search your media, collections, or tags…"/><span>⌘ K</span></form>
+      <form className="dashboard-search-wrap" onSubmit={(event) => { event.preventDefault(); setFilter("All"); setSortBySize(false); setSearchOpen(false); navigateToPage("Media Library"); }}>
+        <div className="dashboard-search"><Search size={20}/><input ref={searchInputRef} value={search} onFocus={() => setSearchOpen(true)} onChange={(event) => { setSearch(event.target.value); setSearchOpen(true); }} placeholder="Search your media, collections, or tags…" autoComplete="off" aria-label="Search uploaded media"/><button type="button" className="search-clear" aria-label="Clear search" onClick={() => { setSearch(""); setSearchOpen(true); searchInputRef.current?.focus(); }} style={{display:search ? "grid" : "none"}}>×</button><kbd>⌘ K</kbd></div>
+        {searchOpen && <div className="search-suggestions" onMouseDown={(event) => event.preventDefault()}>
+          <div className="search-suggestions-heading">{search.trim() ? "MATCHING MEDIA" : "RECENT UPLOADS"}</div>
+          {searchMatches.length ? searchMatches.map((item) => <button type="button" className="search-suggestion" key={item.id} onClick={() => { setSearch(item.filename); setFilter("All"); setSortBySize(false); setSearchOpen(false); navigateToPage("Media Library"); }}><span className="search-suggestion-icon">{item.media_type === "Video" ? <Clapperboard size={17}/> : <Images size={17}/>}</span><span className="search-suggestion-copy"><strong>{item.filename}</strong><small>{item.media_type} · {(item.size_bytes || 0) / (1024 * 1024) < 1 ? `${Math.max(1,Math.round((item.size_bytes || 0)/1024))} KB` : `${((item.size_bytes || 0)/1048576).toFixed(1)} MB`}</small></span><ArrowUpRight size={15}/></button>) : <div className="search-no-results">No matching files found. Try another filename or keyword.</div>}
+          <button type="submit" className="search-all-results">View all results for “{search.trim() || "recent uploads"}” <ArrowUpRight size={15}/></button>
+        </div>}
+      </form>
       <div className="dashboard-account">
         <div className="notification-wrap"><button type="button" className="notification-button" aria-label="Notifications" onClick={() => { setNotificationsOpen(open => !open); setProfileOpen(false); }}><Bell size={20}/><i/></button>{notificationsOpen && <div className="header-popover notification-popover"><strong>Notifications</strong><p>You're all caught up!</p></div>}</div>
         <div className="profile-wrap"><button type="button" className="profile-button" aria-expanded={profileOpen} onClick={() => { setProfileOpen(open => !open); setNotificationsOpen(false); }}><span className="profile-avatar">A</span><strong>Anubhav</strong><ChevronDown size={16}/></button>{profileOpen && <div className="header-popover profile-popover"><div className="profile-popover-name">Anubhav</div><button type="button" onClick={cycleTheme}><span>{themeIcon}</span> Appearance: {themeMode === "system" ? "Auto" : themeMode === "light" ? "Light" : "Dark"}</button><button type="button" onClick={() => { setProfileOpen(false); navigateToPage("About"); }}>About MediaVault</button></div>}</div>
