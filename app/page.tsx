@@ -20,11 +20,11 @@ export default function Home() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   const [themeMode, setThemeMode] = useState<"system" | "light" | "dark">("system");
-  const [profileOpen, setProfileOpen] = useState(false);
+  const [activeHeaderPanel, setActiveHeaderPanel] = useState<"search" | "notifications" | "profile" | null>(null);
   const [profileName, setProfileName] = useState("Anubhav");
   const [nameDraft, setNameDraft] = useState("Anubhav");
   const [editingProfileName, setEditingProfileName] = useState(false);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
+
   useEffect(() => {
     const savedName = window.localStorage.getItem("mediavault-profile-name");
     if (savedName?.trim()) { setProfileName(savedName.trim()); setNameDraft(savedName.trim()); }
@@ -51,7 +51,7 @@ export default function Home() {
   const [status, setStatus] = useState("");
   const [apiOk, setApiOk] = useState<boolean | null>(null);
   const [search, setSearch] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
+
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const [filter, setFilter] = useState("Image");
   const [sortBySize, setSortBySize] = useState(false);
@@ -102,10 +102,18 @@ export default function Home() {
         setPage("Home");
         window.setTimeout(() => searchInputRef.current?.focus(), 0);
       }
-      if (event.key === "Escape") setSearchOpen(false);
+      if (event.key === "Escape") setActiveHeaderPanel(null);
+    };
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && !target.closest(".dashboard-topbar")) setActiveHeaderPanel(null);
     };
     window.addEventListener("keydown", handleShortcut);
-    return () => window.removeEventListener("keydown", handleShortcut);
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    return () => {
+      window.removeEventListener("keydown", handleShortcut);
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+    };
   }, []);
 
   const filtered = useMemo(() => {
@@ -425,17 +433,17 @@ export default function Home() {
   return <main className={`shell ${page === "Home" ? "home-shell" : ""}`}>
     <header className={`topbar ${page === "Home" ? "dashboard-topbar" : ""}`}>{page === "Home" ? <>
       <div className="brand dashboard-brand"><img className="brand-logo" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><div className="brand-copy"><div className="brand-title">Media<span>Vault</span></div></div></div>
-      <form className="dashboard-search-wrap" onSubmit={(event) => { event.preventDefault(); setFilter("All"); setSortBySize(false); setSearchOpen(false); navigateToPage("Media Library"); }}>
-        <div className="dashboard-search"><Search size={20}/><input ref={searchInputRef} value={search} onFocus={() => setSearchOpen(true)} onChange={(event) => { setSearch(event.target.value); setSearchOpen(true); }} placeholder="Search your media, collections, or tags…" autoComplete="off" aria-label="Search uploaded media"/><button type="button" className="search-clear" aria-label="Clear search" onClick={() => { setSearch(""); setSearchOpen(true); searchInputRef.current?.focus(); }} style={{display:search ? "grid" : "none"}}>×</button><kbd>⌘ K</kbd></div>
-        {searchOpen && <div className="search-suggestions" onMouseDown={(event) => event.preventDefault()}>
+      <form className="dashboard-search-wrap" onSubmit={(event) => { event.preventDefault(); setFilter("All"); setSortBySize(false); setActiveHeaderPanel(null); navigateToPage("Media Library"); }}>
+        <div className="dashboard-search"><Search size={20}/><input ref={searchInputRef} value={search} onFocus={() => setActiveHeaderPanel("search")} onChange={(event) => { setSearch(event.target.value); setActiveHeaderPanel("search"); }} placeholder="Search your media, collections, or tags…" autoComplete="off" aria-label="Search uploaded media"/><button type="button" className="search-clear" aria-label="Clear search" onClick={() => { setSearch(""); setActiveHeaderPanel("search"); searchInputRef.current?.focus(); }} style={{display:search ? "grid" : "none"}}>×</button><kbd>⌘ K</kbd></div>
+        {activeHeaderPanel === "search" && <div className="search-suggestions" onMouseDown={(event) => event.preventDefault()}>
           <div className="search-suggestions-heading">{search.trim() ? "MATCHING MEDIA" : "RECENT UPLOADS"}</div>
-          {searchMatches.length ? searchMatches.map((item) => <button type="button" className="search-suggestion" key={item.id} onClick={() => { setSearch(item.filename); setFilter("All"); setSortBySize(false); setSearchOpen(false); navigateToPage("Media Library"); }}><span className="search-suggestion-icon">{item.media_type === "Video" ? <Clapperboard size={17}/> : <Images size={17}/>}</span><span className="search-suggestion-copy"><strong>{item.filename}</strong><small>{item.media_type} · {(item.size_bytes || 0) / (1024 * 1024) < 1 ? `${Math.max(1,Math.round((item.size_bytes || 0)/1024))} KB` : `${((item.size_bytes || 0)/1048576).toFixed(1)} MB`}</small></span><ArrowUpRight size={15}/></button>) : <div className="search-no-results">No matching files found. Try another filename or keyword.</div>}
+          {searchMatches.length ? searchMatches.map((item) => <button type="button" className="search-suggestion" key={item.id} onClick={() => { setSearch(item.filename); setFilter("All"); setSortBySize(false); setActiveHeaderPanel(null); navigateToPage("Media Library"); }}><span className="search-suggestion-icon">{item.media_type === "Video" ? <Clapperboard size={17}/> : <Images size={17}/>}</span><span className="search-suggestion-copy"><strong>{item.filename}</strong><small>{item.media_type} · {(item.size_bytes || 0) / (1024 * 1024) < 1 ? `${Math.max(1,Math.round((item.size_bytes || 0)/1024))} KB` : `${((item.size_bytes || 0)/1048576).toFixed(1)} MB`}</small></span><ArrowUpRight size={15}/></button>) : <div className="search-no-results">No matching files found. Try another filename or keyword.</div>}
           <button type="submit" className="search-all-results">View all results for “{search.trim() || "recent uploads"}” <ArrowUpRight size={15}/></button>
         </div>}
       </form>
       <div className="dashboard-account">
-        <div className="notification-wrap"><button type="button" className="notification-button" aria-label="Workspace notifications" aria-expanded={notificationsOpen} onClick={() => { setNotificationsOpen(open => !open); setProfileOpen(false); setEditingProfileName(false); }}><Bell size={20}/>{apiOk === false && <i className="notification-alert-dot"/>}</button>{notificationsOpen && <div className="header-popover notification-popover"><div className="popover-title-row"><strong>Workspace activity</strong><span className={apiOk ? "activity-pill online" : "activity-pill offline"}>{apiOk ? "Online" : "Offline"}</span></div><div className="activity-item"><span className={apiOk ? "activity-icon success" : "activity-icon warning"}><HardDrive size={16}/></span><span><strong>Backend connection</strong><small>{apiOk ? "MediaVault API is connected" : "Can't reach the MediaVault API"}</small></span></div><div className="activity-item"><span className="activity-icon"><Images size={16}/></span><span><strong>Media library</strong><small>{items.length} files · {images} photos · {videos} videos</small></span></div><div className="activity-item"><span className="activity-icon"><Upload size={16}/></span><span><strong>Latest upload</strong><small>{items[0]?.filename || "No uploads yet"}</small></span></div><button type="button" className="popover-action" onClick={() => { setNotificationsOpen(false); setFilter("All"); setSearch(""); navigateToPage("Media Library"); }}>Open media library <ArrowUpRight size={14}/></button></div>}</div>
-        <div className="profile-wrap"><button type="button" className="profile-button" aria-expanded={profileOpen} onClick={() => { setProfileOpen(open => !open); setNotificationsOpen(false); }}><span className="profile-avatar">{profileName.trim().charAt(0).toUpperCase() || "A"}</span><strong>{profileName}</strong><ChevronDown size={16}/></button>{profileOpen && <div className="header-popover profile-popover"><div className="profile-popover-name">Profile</div>{editingProfileName ? <form className="profile-edit-form" onSubmit={(event) => { event.preventDefault(); const next = nameDraft.trim(); if (!next) return; setProfileName(next); window.localStorage.setItem("mediavault-profile-name", next); setEditingProfileName(false); }}><label htmlFor="profile-owner-name">Display name</label><input id="profile-owner-name" value={nameDraft} maxLength={32} onChange={(event) => setNameDraft(event.target.value)} autoFocus/><div className="profile-edit-actions"><button type="button" onClick={() => { setNameDraft(profileName); setEditingProfileName(false); }}>Cancel</button><button type="submit" disabled={!nameDraft.trim()}>Save name</button></div></form> : <><div className="profile-owner-card"><span className="profile-avatar">{profileName.trim().charAt(0).toUpperCase() || "A"}</span><span><strong>{profileName}</strong><small>Local workspace owner</small></span></div><button type="button" onClick={() => { setNameDraft(profileName); setEditingProfileName(true); }}>Edit display name</button></>}<button type="button" onClick={cycleTheme}><span>{themeIcon}</span> Appearance: {themeMode === "system" ? "Auto" : themeMode === "light" ? "Light" : "Dark"}</button><button type="button" onClick={() => { setProfileOpen(false); navigateToPage("About"); }}>About MediaVault</button></div>}</div>
+        <div className="notification-wrap"><button type="button" className="notification-button" aria-label="Workspace notifications" aria-expanded={activeHeaderPanel === "notifications"} onClick={() => { setActiveHeaderPanel(current => current === "notifications" ? null : "notifications"); setEditingProfileName(false); }}><Bell size={20}/>{apiOk === false && <i className="notification-alert-dot"/>}</button>{activeHeaderPanel === "notifications" && <div className="header-popover notification-popover"><div className="popover-title-row"><strong>Workspace activity</strong><span className={apiOk ? "activity-pill online" : "activity-pill offline"}>{apiOk ? "Online" : "Offline"}</span></div><div className="activity-item"><span className={apiOk ? "activity-icon success" : "activity-icon warning"}><HardDrive size={16}/></span><span><strong>Backend connection</strong><small>{apiOk ? "MediaVault API is connected" : "Can't reach the MediaVault API"}</small></span></div><div className="activity-item"><span className="activity-icon"><Images size={16}/></span><span><strong>Media library</strong><small>{items.length} files · {images} photos · {videos} videos</small></span></div><div className="activity-item"><span className="activity-icon"><Upload size={16}/></span><span><strong>Latest upload</strong><small>{items[0]?.filename || "No uploads yet"}</small></span></div><button type="button" className="popover-action" onClick={() => { setActiveHeaderPanel(null); setFilter("All"); setSearch(""); navigateToPage("Media Library"); }}>Open media library <ArrowUpRight size={14}/></button></div>}</div>
+        <div className="profile-wrap"><button type="button" className="profile-button" aria-expanded={activeHeaderPanel === "profile"} onClick={() => setActiveHeaderPanel(current => current === "profile" ? null : "profile")}><span className="profile-avatar">{profileName.trim().charAt(0).toUpperCase() || "A"}</span><strong>{profileName}</strong><ChevronDown size={16}/></button>{activeHeaderPanel === "profile" && <div className="header-popover profile-popover"><div className="profile-popover-name">Profile</div>{editingProfileName ? <form className="profile-edit-form" onSubmit={(event) => { event.preventDefault(); const next = nameDraft.trim(); if (!next) return; setProfileName(next); window.localStorage.setItem("mediavault-profile-name", next); setEditingProfileName(false); }}><label htmlFor="profile-owner-name">Display name</label><input id="profile-owner-name" value={nameDraft} maxLength={32} onChange={(event) => setNameDraft(event.target.value)} autoFocus/><div className="profile-edit-actions"><button type="button" onClick={() => { setNameDraft(profileName); setEditingProfileName(false); }}>Cancel</button><button type="submit" disabled={!nameDraft.trim()}>Save name</button></div></form> : <><div className="profile-owner-card"><span className="profile-avatar">{profileName.trim().charAt(0).toUpperCase() || "A"}</span><span><strong>{profileName}</strong><small>Local workspace owner</small></span></div><button type="button" onClick={() => { setNameDraft(profileName); setEditingProfileName(true); }}>Edit display name</button></>}<button type="button" onClick={cycleTheme}><span>{themeIcon}</span> Appearance: {themeMode === "system" ? "Auto" : themeMode === "light" ? "Light" : "Dark"}</button><button type="button" onClick={() => { setActiveHeaderPanel(null); navigateToPage("About"); }}>About MediaVault</button></div>}</div>
       </div>
     </> : <>
       <div className="brand"><img className="brand-logo" src="/mediavault-logo.svg" alt="MediaVault gallery logo"/><div className="brand-copy"><div className="brand-title">Media<span>Vault</span></div><div className="brand-caption">MULTIMEDIA DATABASE SYSTEM</div></div></div>
