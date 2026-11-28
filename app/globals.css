@@ -1079,3 +1079,24 @@ html[data-theme="light"] .brand-title { color: #272044; }
   background: #fff0df;
   border-color: #ffe1bd;
 }
+
+/* Dashboard metric cards are accessible, actionable controls */
+button.metric {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button.metric:focus-visible {
+  outline: 3px solid var(--mv-accent, #8b5cf6);
+  outline-offset: 4px;
+}
+button.metric .metric-label,
+button.metric .metric-number,
+button.metric .metric-note { display: block; width: 100%; }
+button.metric:hover .metric-note { color: var(--mv-accent, #8b5cf6); }
