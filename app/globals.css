@@ -2077,3 +2077,21 @@ html:not([data-theme="light"]) .storage-breakdown-item small,
 html:not([data-theme="light"]) .storage-loading {
   color: #b9b1ca !important;
 }
+
+
+/* Storage analytics uses the same crisp Lucide icon language as the workspace. */
+.storage-breakdown-icon svg {
+  width:21px;
+  height:21px;
+  display:block;
+}
+.storage-total-row {
+  padding:18px 2px 14px;
+}
+.storage-total-row > span {
+  color:var(--mv-ink, var(--text));
+  font-weight:700;
+}
+.storage-total-row strong {
+  color:var(--mv-ink, var(--text));
+}
