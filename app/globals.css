@@ -958,3 +958,16 @@ html[data-theme="light"] .library-tab .library-tab-count {
 .topbar nav .organize-nav {
   font-weight: 750;
 }
+
+
+/* Force visibly bold navigation labels (overrides inherited font shorthand) */
+.topbar nav .nav-button,
+.topbar nav a.nav-button,
+.topbar nav button.nav-button {
+  font-weight: 800 !important;
+  -webkit-text-stroke: .35px currentColor;
+  letter-spacing: .1px;
+}
+.topbar nav .organize-nav {
+  font-weight: 800 !important;
+}
