@@ -1431,3 +1431,11 @@ html:not([data-theme="light"]) .profile-avatar{background:linear-gradient(145deg
 .profile-edit-actions button[type="submit"]{background:#7950df;border-color:#7950df;color:#fff}
 .profile-edit-actions button:disabled{opacity:.45;cursor:not-allowed}
 .notification-alert-dot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#e47742;border:2px solid var(--mv-surface)}
+
+
+/* Polished exclusive-panel interaction */
+.search-suggestions,.header-popover{transform-origin:top right;animation:headerPanelEnter .16s ease-out both}
+@keyframes headerPanelEnter{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.dashboard-search-wrap:focus-within .dashboard-search{border-color:rgba(126,87,220,.34);box-shadow:0 0 0 3px rgba(126,87,220,.08),0 12px 28px rgba(55,42,100,.06)}
+.notification-button[aria-expanded="true"],.profile-button[aria-expanded="true"]{background:rgba(130,92,220,.08);border-radius:13px}
+@media(prefers-reduced-motion:reduce){.search-suggestions,.header-popover{animation:none}}
