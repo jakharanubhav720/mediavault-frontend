@@ -1038,3 +1038,44 @@ html[data-theme="light"] .brand-title { color: #272044; }
   vertical-align: middle;
   margin-right: 7px;
 }
+
+
+/* Pastel Lucide metric icons — consistent in light and dark themes */
+.metric .metric-icon {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 17px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.metric .metric-icon svg {
+  width: 29px;
+  height: 29px;
+  stroke-width: 2.15;
+}
+.metric:hover .metric-icon {
+  transform: translateY(-2px) scale(1.04);
+}
+.metric-assets .metric-icon {
+  color: #7845e8;
+  background: #f0e8ff;
+  border-color: #e2d3ff;
+}
+.metric-images .metric-icon {
+  color: #119bd5;
+  background: #e2f5ff;
+  border-color: #c9ebff;
+}
+.metric-videos .metric-icon {
+  color: #df3d98;
+  background: #ffe7f3;
+  border-color: #ffd3e8;
+}
+.metric-storage .metric-icon {
+  color: #d98216;
+  background: #fff0df;
+  border-color: #ffe1bd;
+}
