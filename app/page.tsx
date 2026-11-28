@@ -96,6 +96,13 @@ export default function Home() {
   }
   useEffect(() => { void loadMedia(); }, []);
   useEffect(() => {
+    const requestedTab = new URLSearchParams(window.location.search).get("tab");
+    if (requestedTab && pages.includes(requestedTab as Page)) {
+      setPage(requestedTab as Page);
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+  }, []);
+  useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
