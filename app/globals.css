@@ -2095,3 +2095,109 @@ html:not([data-theme="light"]) .storage-loading {
 .storage-total-row strong {
   color:var(--mv-ink, var(--text));
 }
+
+
+/* Soft floating bubble accents for dashboard metrics and the upload dropzone. */
+.metric {
+  isolation:isolate;
+  overflow:hidden;
+}
+.metric::before,
+.metric::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  display:block;
+  border-radius:50%;
+  pointer-events:none;
+  animation:mvMetricBubbleFloat 8s ease-in-out infinite;
+}
+.metric::before {
+  width:116px;
+  height:116px;
+  right:-28px;
+  bottom:-58px;
+  background:radial-gradient(circle at 35% 30%,rgba(168,145,255,.19),rgba(124,99,230,.07) 66%,transparent 70%);
+  border:1px solid rgba(145,119,231,.10);
+}
+.metric::after {
+  width:54px;
+  height:54px;
+  right:76px;
+  bottom:-24px;
+  background:radial-gradient(circle at 35% 30%,rgba(125,190,255,.20),rgba(125,150,240,.045) 70%,transparent 74%);
+  animation-delay:-3.5s;
+}
+.metric > * {
+  position:relative;
+  z-index:1;
+}
+.metric:hover::before { animation-duration:4.5s; }
+.metric:hover::after { transform:scale(1.12); }
+
+.premium-dropzone {
+  isolation:isolate;
+  overflow:hidden;
+}
+.premium-dropzone::before,
+.premium-dropzone::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  display:block;
+  border-radius:50%;
+  pointer-events:none;
+  animation:mvUploadBubbleFloat 10s ease-in-out infinite;
+}
+.premium-dropzone::before {
+  width:230px;
+  height:230px;
+  top:-145px;
+  left:calc(50% - 115px);
+  border:1px solid rgba(143,112,231,.17);
+  background:radial-gradient(circle at 50% 65%,rgba(153,126,245,.13),rgba(153,126,245,.025) 65%,transparent 72%);
+  box-shadow:0 0 0 22px rgba(153,126,245,.025),0 0 0 46px rgba(153,126,245,.018);
+}
+.premium-dropzone::after {
+  width:170px;
+  height:170px;
+  right:8%;
+  bottom:-112px;
+  border:1px solid rgba(112,157,235,.13);
+  background:radial-gradient(circle at 40% 35%,rgba(112,157,235,.13),rgba(112,157,235,.02) 68%,transparent 74%);
+  animation-delay:-5s;
+}
+.premium-dropzone > * {
+  position:relative;
+  z-index:1;
+}
+.premium-dropzone input[type=file] { z-index:3; }
+.premium-dropzone .premium-upload-icon {
+  animation:mvUploadIconFloat 4.5s ease-in-out infinite;
+}
+@keyframes mvMetricBubbleFloat {
+  0%,100% { translate:0 0; scale:1; }
+  50% { translate:-9px -10px; scale:1.06; }
+}
+@keyframes mvUploadBubbleFloat {
+  0%,100% { transform:translate3d(0,0,0) scale(1); }
+  50% { transform:translate3d(0,-13px,0) scale(1.045); }
+}
+@keyframes mvUploadIconFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-5px); }
+}
+html[data-theme="light"] .premium-dropzone strong { color:#302a40; }
+html[data-theme="light"] .premium-dropzone > span:not(.upload-icon) { color:#777187; }
+html[data-theme="light"] .premium-dropzone small { color:#858093; }
+html[data-theme="light"] .premium-dropzone .upload-browse { color:#7954d8; }
+html[data-theme="light"] .premium-upload-icon {
+  color:#7954d8;
+  background:linear-gradient(145deg,rgba(181,159,255,.24),rgba(181,159,255,.10));
+  border-color:rgba(132,99,225,.18);
+}
+@media (prefers-reduced-motion:reduce) {
+  .metric::before,.metric::after,.premium-dropzone::before,.premium-dropzone::after,.premium-dropzone .premium-upload-icon {
+    animation:none !important;
+  }
+}
