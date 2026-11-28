@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">MediaVault gallery logo</title>
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00D4FF"/><stop offset="1" stop-color="#315BFF"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6545FF"/><stop offset=".48" stop-color="#F02EB8"/><stop offset="1" stop-color="#FF9D28"/></linearGradient>
+    <linearGradient id="mountain1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#28E0E8"/><stop offset="1" stop-color="#315BFF"/></linearGradient>
+    <linearGradient id="mountain2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A13BFF"/><stop offset="1" stop-color="#5A28E8"/></linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8B42FF"/><stop offset=".55" stop-color="#E32CDB"/><stop offset="1" stop-color="#FF9D28"/></linearGradient>
+    <clipPath id="photo"><rect x="27" y="24" width="77" height="67" rx="14"/></clipPath>
+  </defs>
+  <rect x="13" y="12" width="84" height="76" rx="17" fill="url(#back)" transform="rotate(-9 55 50)"/>
+  <rect x="22" y="19" width="84" height="76" rx="17" fill="#fff" opacity=".98" transform="rotate(5 64 57)"/>
+  <g clip-path="url(#photo)">
+    <rect x="27" y="24" width="77" height="67" fill="url(#sky)"/>
+    <circle cx="82" cy="43" r="10" fill="#FFE34E"/>
+    <path d="M20 82 50 48 69 68 82 55 111 85v16H20Z" fill="url(#mountain1)"/>
+    <path d="m51 88 27-30 35 31v12H51Z" fill="url(#mountain2)"/>
+  </g>
+  <rect x="24" y="21" width="83" height="73" rx="16" fill="none" stroke="#fff" stroke-width="5"/>
+  <path d="M15 83c-7 18 12 30 37 28 31-2 68-20 69-43" fill="none" stroke="url(#orbit)" stroke-width="8" stroke-linecap="round"/>
+</svg>
