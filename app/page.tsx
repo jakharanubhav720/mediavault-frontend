@@ -8,7 +8,10 @@ type Media = {
   id: number; filename: string; media_type: string; size_bytes?: number;
   created_at?: string; description?: string; url?: string; similarity?: number; match_percent?: number;
 };
-const API = (process.env.NEXT_PUBLIC_MEDIAVAULT_API_URL || "https://mediavault-mpp4.onrender.com").replace(/\/$/, "");
+const DEFAULT_API = typeof window !== "undefined" && ["localhost", "127.0.0.1"].includes(window.location.hostname)
+  ? "http://127.0.0.1:8000"
+  : "https://mediavault-mpp4.onrender.com";
+const API = (process.env.NEXT_PUBLIC_MEDIAVAULT_API_URL || DEFAULT_API).replace(/\/$/, "");
 const pages = ["Home", "Media Library", "Upload Media", "AI Search", "About"] as const;
 type Page = typeof pages[number];
 type StoragePart = { bytes:number; count?:number };
