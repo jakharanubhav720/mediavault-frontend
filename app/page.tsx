@@ -12,7 +12,7 @@ const API = (process.env.NEXT_PUBLIC_MEDIAVAULT_API_URL || "https://mediavault-m
 const pages = ["Home", "Media Library", "Upload Media", "AI Search", "About"] as const;
 type Page = typeof pages[number];
 type StoragePart = { bytes:number; count?:number };
-type StorageUsage = { photos:StoragePart; videos:StoragePart; database:StoragePart; backend:StoragePart; ai_models:StoragePart; backend_total_bytes:number; scope_note:string };
+type StorageUsage = { photos:StoragePart; videos:StoragePart; database:StoragePart; backend:StoragePart; ai_models:StoragePart; cloud_storage?: { enabled:boolean; configured:boolean; bytes:number; count:number; error?:string|null }; backend_total_bytes:number; scope_note:string };
 
 export default function Home() {
   const [page, setPage] = useState<Page>("Home");
@@ -684,6 +684,7 @@ export default function Home() {
           <div className="storage-breakdown-item"><span className="storage-breakdown-icon database"><Database size={21} strokeWidth={1.9} /></span><span><strong>Database storage</strong><small>SQLite database and journal files</small></span><b>{formatStorage(storageUsage.database.bytes)}</b></div>
           <div className="storage-breakdown-item"><span className="storage-breakdown-icon backend"><Code2 size={21} strokeWidth={1.9} /></span><span><strong>Backend storage</strong><small>API code and configuration</small></span><b>{formatStorage(storageUsage.backend.bytes)}</b></div>
           <div className="storage-breakdown-item"><span className="storage-breakdown-icon model"><BrainCircuit size={21} strokeWidth={1.9} /></span><span><strong>AI model storage</strong><small>Model files available to the API host</small></span><b>{formatStorage(storageUsage.ai_models.bytes)}</b></div>
+          {storageUsage.cloud_storage?.enabled && <div className="storage-breakdown-item"><span className="storage-breakdown-icon backend"><CloudUpload size={21} strokeWidth={1.9} /></span><span><strong>Backblaze B2 cloud storage</strong><small>{storageUsage.cloud_storage.configured ? `${storageUsage.cloud_storage.count} objects in your B2 bucket` : `B2 measurement unavailable${storageUsage.cloud_storage.error ? ` · ${storageUsage.cloud_storage.error}` : ""}`}</small></span><b>{formatStorage(storageUsage.cloud_storage.bytes)}</b></div>}
           <div className="storage-breakdown-item"><span className="storage-breakdown-icon frontend"><PanelsTopLeft size={21} strokeWidth={1.9} /></span><span><strong>Frontend storage</strong><small>Loaded app assets · estimated</small></span><b>{formatStorage(frontendAssetBytes)}</b></div>
         </div><div className="storage-total-row"><span>Total MediaVault storage</span><strong>{formatStorage(totalTrackedStorage)}</strong></div><p className="storage-scope-note">Photos and videos are calculated from files currently listed in your library. Backend and database figures are measured on the API host. Frontend storage is an estimate of assets loaded in this browser session.</p></>}
         <div className="storage-dialog-actions"><button className="button secondary" onClick={() => void openStorageDetails()} disabled={storageLoading}>Refresh measurements</button><button className="button primary" onClick={() => setStorageOpen(false)}>Done</button></div>
