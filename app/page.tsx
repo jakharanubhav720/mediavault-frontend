@@ -497,7 +497,7 @@ export default function Home() {
     try {
       const r = await fetch(`${API}/media/${item.id}`, { method: "DELETE" });
       const data = await r.json().catch(() => ({})); if (!r.ok) throw new Error(data.detail || `HTTP ${r.status}`);
-      setStatus(`${item.filename} removed.`); await loadMedia();
+      setStatus(`${item.filename} moved to Recycle Bin.`); await Promise.all([loadMedia(), loadTrash()]);
     } catch (e) { setStatus(`Delete failed: ${e instanceof Error ? e.message : "error"}`); }
   }
 
