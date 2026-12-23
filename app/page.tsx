@@ -1,18 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { Layers3, Images, Clapperboard, LayoutGrid, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight, Info, Bell, ChevronDown, Code2, PanelsTopLeft, Sparkles, ImagePlus, CloudUpload, RefreshCw } from "lucide-react";
+import { Layers3, Images, Clapperboard, LayoutGrid, HardDrive, Search, Upload, BrainCircuit, Home as HomeIcon, FolderOpen, Database, ArrowUpRight, Info, Bell, ChevronDown, Code2, PanelsTopLeft, Sparkles, ImagePlus, CloudUpload, RefreshCw, Trash2, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Media = {
   id: number; filename: string; media_type: string; size_bytes?: number;
-  created_at?: string; description?: string; url?: string; similarity?: number; match_percent?: number;
+  created_at?: string; deleted_at?: string; description?: string; url?: string; similarity?: number; match_percent?: number;
 };
 const DEFAULT_API = typeof window !== "undefined" && ["localhost", "127.0.0.1"].includes(window.location.hostname)
   ? "http://127.0.0.1:8000"
   : "https://mediavault-mpp4.onrender.com";
 const API = (process.env.NEXT_PUBLIC_MEDIAVAULT_API_URL || DEFAULT_API).replace(/\/$/, "");
-const pages = ["Home", "Media Library", "Upload Media", "AI Search", "About"] as const;
+const pages = ["Home", "Media Library", "Upload Media", "AI Search", "Recycle Bin", "About"] as const;
 type Page = typeof pages[number];
 type StoragePart = { bytes:number; count?:number };
 type StorageUsage = { photos:StoragePart; videos:StoragePart; database:StoragePart; backend:StoragePart; ai_models:StoragePart; cloud_storage?: { enabled:boolean; configured:boolean; bytes:number; count:number; error?:string|null }; backend_total_bytes:number; scope_note:string };
@@ -53,6 +53,9 @@ export default function Home() {
   const themeLabel = themeMode === "system" ? "System theme" : themeMode === "light" ? "Light theme" : "Dark theme";
   const themeIcon = themeMode === "system" ? "◐" : themeMode === "light" ? "☀" : "☾";
   const [items, setItems] = useState<Media[]>([]);
+  const [trashItems, setTrashItems] = useState<Media[]>([]);
+  const [trashFilter, setTrashFilter] = useState<"Image" | "Video">("Image");
+  const [trashLoading, setTrashLoading] = useState(false);
   const [status, setStatus] = useState("");
   const [apiOk, setApiOk] = useState<boolean | null>(null);
   const [storageOpen, setStorageOpen] = useState(false);
@@ -104,6 +107,37 @@ export default function Home() {
       setStatus(`Can't reach the backend (${e instanceof Error ? e.message : "connection error"}). Check the Render service and its CORS_ORIGINS setting.`);
     }
   }
+  async function loadTrash() {
+    setTrashLoading(true);
+    try {
+      const response = await fetch(`${API}/trash`, { cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || `HTTP ${response.status}`);
+      setTrashItems(Array.isArray(data.items) ? data.items : []);
+    } catch (error) { setStatus(`Recycle Bin could not load: ${error instanceof Error ? error.message : "connection error"}`); }
+    finally { setTrashLoading(false); }
+  }
+  useEffect(() => { if (page === "Recycle Bin") void loadTrash(); }, [page]);
+  async function restoreItem(item: Media) {
+    try {
+      const response = await fetch(`${API}/trash/${item.id}/restore`, { method: "POST" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || `HTTP ${response.status}`);
+      setStatus(`${item.filename} restored to My Media.`);
+      await Promise.all([loadTrash(), loadMedia()]);
+    } catch (error) { setStatus(`Restore failed: ${error instanceof Error ? error.message : "error"}`); }
+  }
+  async function permanentlyDeleteItem(item: Media) {
+    if (!confirm(`Permanently delete ${item.filename}? This cannot be undone.`)) return;
+    try {
+      const response = await fetch(`${API}/trash/${item.id}`, { method: "DELETE" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.detail || `HTTP ${response.status}`);
+      setStatus(`${item.filename} permanently deleted.`);
+      await loadTrash();
+    } catch (error) { setStatus(`Permanent deletion failed: ${error instanceof Error ? error.message : "error"}`); }
+  }
+
   async function openStorageDetails() {
     setStorageOpen(true);
     setStorageLoading(true);
@@ -511,6 +545,7 @@ export default function Home() {
         <button className="sidebar-link" onClick={() => navigateToPage("Upload Media")}><Upload size={18}/>Upload</button>
         <button className="sidebar-link" onClick={() => navigateToPage("AI Search")}><Search size={18}/>AI Search</button>
         <Link className="sidebar-link" href="/organize"><Database size={18}/>Organize</Link>
+        <button className={`sidebar-link ${page === "Recycle Bin" ? "active" : ""}`} onClick={() => navigateToPage("Recycle Bin")}><Trash2 size={18}/>Recycle Bin{trashItems.length > 0 && <span className="sidebar-count">{trashItems.length}</span>}</button>
         <button className="sidebar-link" onClick={() => navigateToPage("About")}><Info size={18}/>About</button>
         <div className="sidebar-spacer"/>
         <div className="sidebar-storage"><div className="storage-heading"><HardDrive size={17}/><strong>Storage Used</strong></div><strong className="storage-value">{(bytes / (1024 * 1024)).toFixed(2)} MB</strong><span>{items.length} files in your library</span></div>
@@ -538,6 +573,7 @@ export default function Home() {
         <button className={`sidebar-link ${page === "Upload Media" ? "active" : ""}`} onClick={() => navigateToPage("Upload Media")}><Upload size={18}/>Upload</button>
         <button className={`sidebar-link ${page === "AI Search" ? "active" : ""}`} onClick={() => navigateToPage("AI Search")}><Search size={18}/>AI Search</button>
         <Link className="sidebar-link" href="/organize"><Database size={18}/>Organize</Link>
+        <button className={`sidebar-link ${page === "Recycle Bin" ? "active" : ""}`} onClick={() => navigateToPage("Recycle Bin")}><Trash2 size={18}/>Recycle Bin{trashItems.length > 0 && <span className="sidebar-count">{trashItems.length}</span>}</button>
         <button className={`sidebar-link ${page === "About" ? "active" : ""}`} onClick={() => navigateToPage("About")}><Info size={18}/>About</button>
         <div className="sidebar-spacer"/>
         <div className="sidebar-storage"><div className="storage-heading"><HardDrive size={17}/><strong>Storage Used</strong></div><strong className="storage-value">{(bytes / (1024 * 1024)).toFixed(2)} MB</strong><span>{items.length} files in your library</span></div>
@@ -613,6 +649,19 @@ export default function Home() {
         {status && status.includes("ranked by visual similarity") && <div className="visual-search-feedback" role="status"><Images size={17}/><span>{status}</span></div>}
       </section>
       {aiResults.length > 0 && <section className="ai-search-results"><h2 className="section-title">Search Results</h2><div className="library-switcher search-result-switcher" role="tablist" aria-label="Search result type"><button type="button" role="tab" aria-selected={searchResultType === "Image"} className={`library-tab ${searchResultType === "Image" ? "active" : ""}`} onClick={() => setSearchResultType("Image")}><span className="library-tab-icon">▧</span><span className="library-tab-copy"><strong>Photos</strong><small>{photoSearchResults.length} result(s)</small></span></button><button type="button" role="tab" aria-selected={searchResultType === "Video"} className={`library-tab ${searchResultType === "Video" ? "active" : ""}`} onClick={() => setSearchResultType("Video")}><span className="library-tab-icon">▷</span><span className="library-tab-copy"><strong>Videos</strong><small>{videoSearchResults.length} result(s)</small></span></button></div><section className="search-result-section"><div className="library-heading"><div><h2>{searchResultType === "Image" ? "🖼️ Photo Results" : "🎬 Video Results"}</h2><p className="section-sub">{searchResultType === "Image" ? photoSearchResults.length : videoSearchResults.length} matching {searchResultType === "Image" ? "photo(s)" : "video(s)"}</p></div><span className="library-count">{searchResultType === "Image" ? "PHOTOS" : "VIDEOS"}</span></div>{searchResultType === "Image" ? (photoSearchResults.length ? cards(photoSearchResults) : <div className="empty">No matching photos found.</div>) : (videoSearchResults.length ? cards(videoSearchResults) : <div className="empty">No matching videos found.</div>)}</section></section>}</>}
+
+    {page === "Recycle Bin" && <><Hero eyebrow="RECENTLY DELETED" title={<>Your <span>Recycle Bin.</span></>} text="Deleted photos and videos stay here until you restore them or permanently delete them."/>
+      <div className="library-switcher" role="tablist" aria-label="Recycle Bin media type">
+        <button type="button" role="tab" aria-selected={trashFilter === "Image"} className={`library-tab ${trashFilter === "Image" ? "active" : ""}`} onClick={() => setTrashFilter("Image")}><span className="library-tab-icon"><Images size={32}/></span><span className="library-tab-copy"><strong>Photos</strong><small><span className="library-tab-count">{trashItems.filter(item => item.media_type === "Image").length}</span> deleted</small></span></button>
+        <button type="button" role="tab" aria-selected={trashFilter === "Video"} className={`library-tab ${trashFilter === "Video" ? "active" : ""}`} onClick={() => setTrashFilter("Video")}><span className="library-tab-icon"><Clapperboard size={32}/></span><span className="library-tab-copy"><strong>Videos</strong><small><span className="library-tab-count">{trashItems.filter(item => item.media_type === "Video").length}</span> deleted</small></span></button>
+      </div>
+      {trashLoading ? <div className="empty">Loading deleted media…</div> : <div className="media-grid">{trashItems.filter(item => item.media_type === trashFilter).map(item => <article className="media-card" key={item.id}>
+        {item.media_type === "Image" ? <img className="preview" src={mediaUrl(item)} alt={item.filename}/> : <video className="preview" src={mediaUrl(item)} controls/>}
+        <div className="card-body"><strong>{item.filename}</strong><p>{item.media_type} · {((item.size_bytes || 0) / 1024).toFixed(1)} KB</p>
+          <p className="trash-deleted-time"><strong>Deleted:</strong> {item.deleted_at ? new Date(`${item.deleted_at.replace(" ", "T")}Z`).toLocaleString() : "Date unavailable"}</p>
+          <div className="trash-actions"><button className="button secondary small" onClick={() => void restoreItem(item)}><RotateCcw size={14}/> Restore</button><button className="button secondary small" onClick={() => void permanentlyDeleteItem(item)}><Trash2 size={14}/> Delete forever</button></div>
+        </div></article>)}{!trashItems.some(item => item.media_type === trashFilter) && <div className="empty">No deleted {trashFilter === "Image" ? "photos" : "videos"}.</div>}</div>}
+    </>}
 
     {page === "About" && <><Hero eyebrow="ABOUT THE PROJECT" title={<>Multimedia Database<br/><span>Management System</span></>} text="A multimedia management platform combining database storage with AI-assisted discovery."/><div className="panel about"><h2>Project Overview</h2><p>MediaVault stores uploaded images and videos, records their metadata in SQLite, and exposes a FastAPI backend. Optional AI features generate image descriptions and embeddings for natural-language and reference-image search.</p><h2>Main Features</h2><ul><li>Persistent SQLite metadata storage</li><li>Upload, preview, browse and delete media</li><li>Search and filter by filename, description and media type</li><li>AI-generated image descriptions</li><li>Semantic search using natural-language queries</li><li>Reference-image visual similarity search</li></ul><h2>Technology Stack</h2><p>Next.js frontend · FastAPI backend · SQLite database · file storage · local image-similarity matching with optional Gemini text search</p></div></>}
       </div>
