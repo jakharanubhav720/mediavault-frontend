@@ -2549,3 +2549,10 @@ html[data-theme="light"] .ai-search-results .section-sub {color:#777187}
   html[data-theme="light"] .ai-hero,
   html[data-theme="light"] .ai-search-card {animation:none!important}
 }
+
+
+/* Recycle Bin cards reuse the library's animated media-card language. */
+.trash-deleted-time { color:var(--muted,#938da3); font-size:12px; margin:9px 0 12px; }
+.trash-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.trash-actions .button { display:inline-flex; align-items:center; gap:6px; }
+.sidebar-count { margin-left:auto; min-width:20px; padding:2px 6px; border-radius:999px; text-align:center; font-size:10px; font-weight:800; color:#bca8ff; background:rgba(151,119,255,.15); }
